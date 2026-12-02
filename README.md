@@ -1,13 +1,13 @@
 # Centro de estudio · 1.º de Bachillerato
 
-## [Abrir centro de estudio en Netlify](https://examen-literatura.netlify.app/inicio/)
+## [Abrir centro de estudio en Netlify](https://centro-estudio-gabriel.netlify.app/inicio/)
 
-[![Entrar al centro de estudio](https://img.shields.io/badge/Abrir-Centro%20de%20estudio-2456B8?style=for-the-badge)](https://examen-literatura.netlify.app/inicio/)
+[![Entrar al centro de estudio](https://img.shields.io/badge/Abrir-Centro%20de%20estudio-2456B8?style=for-the-badge)](https://centro-estudio-gabriel.netlify.app/inicio/)
 
 | Asignatura | Apuntes | Examen |
 | --- | --- | --- |
-| Literatura | [Apuntes](https://examen-literatura.netlify.app/apuntes.html) | [Examen](https://examen-literatura.netlify.app/) |
-| Economía | [Apuntes](https://examen-literatura.netlify.app/economia/apuntes.html) | [Examen](https://examen-literatura.netlify.app/economia/) |
+| Literatura | [Apuntes](https://centro-estudio-gabriel.netlify.app/apuntes.html) | [Examen](https://centro-estudio-gabriel.netlify.app/) |
+| Economía | [Apuntes](https://centro-estudio-gabriel.netlify.app/economia/apuntes.html) | [Examen](https://centro-estudio-gabriel.netlify.app/economia/) |
 
 La portada general está en `/inicio/` y el menú compartido está disponible en ambas asignaturas. Economía cuenta con 150 preguntas y apuntes digitales. Para ampliar el centro, edita `estudio/asignaturas.js`; para actualizar Economía, edita `economia/questions.js` o `economia/apuntes.html`. No es necesario crear otro proyecto en Netlify.
 
