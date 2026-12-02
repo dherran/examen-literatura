@@ -8,8 +8,10 @@
 | --- | --- | --- |
 | Literatura | [Apuntes](https://centro-estudio-gabriel.netlify.app/apuntes.html) | [Examen](https://centro-estudio-gabriel.netlify.app/) |
 | Economía | [Apuntes](https://centro-estudio-gabriel.netlify.app/economia/apuntes.html) | [Examen](https://centro-estudio-gabriel.netlify.app/economia/) |
+| Inglés | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/ingles/) | [Test](https://centro-estudio-gabriel.netlify.app/ingles/#repaso) |
+| Historia | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/historia/) | [Test](https://centro-estudio-gabriel.netlify.app/historia/#repaso) |
 
-La portada general está en `/inicio/` y el menú compartido está disponible en ambas asignaturas. Economía cuenta con 150 preguntas y apuntes digitales. Para ampliar el centro, edita `estudio/asignaturas.js`; para actualizar Economía, edita `economia/questions.js` o `economia/apuntes.html`. No es necesario crear otro proyecto en Netlify.
+La portada general está en `/inicio/` y el menú compartido está disponible en las cuatro asignaturas. Economía cuenta con 150 preguntas y apuntes digitales. Inglés e Historia disponen de carpetas temáticas desplegables, ejercicios con corrección inmediata y progreso local independiente. Para ampliar el centro, edita `estudio/asignaturas.js`; para actualizar Economía, edita `economia/questions.js` o `economia/apuntes.html`. No es necesario crear otro proyecto en Netlify.
 
 ## Guía original de Literatura Universal
 
@@ -17,7 +19,7 @@ Plataforma de estudio con apuntes, PDF, 97 preguntas tipo test, 10 ejercicios de
 
 ## 1. Archivos del proyecto
 
-Los siguientes archivos corresponden a Literatura y se conservan en la raíz. El centro general añade las carpetas `inicio/`, `estudio/` y `economia/`.
+Los siguientes archivos corresponden a Literatura y se conservan en la raíz. El centro general añade las carpetas `inicio/`, `estudio/`, `economia/`, `ingles/` e `historia/`.
 
 ```text
 examen-literatura/

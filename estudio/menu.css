@@ -2,3 +2,5 @@ body.study-shell{padding-left:242px!important;box-sizing:border-box}.study-nav,.
 
 /* Compatibilidad con Literatura */
 body.study-shell .study-nav{margin:0;border-radius:0;max-width:none}body.study-shell .study-nav .study-subject{border:0;margin:0;padding:0;background:transparent}body.study-shell .study-mobile .study-toggle{min-height:0;background:transparent;color:inherit}body.study-shell .study-nav .study-brand{color:inherit}
+
+body.study-shell .study-nav .study-folder{margin:5px 0;padding:0;border:0;background:transparent}.study-folder-title{cursor:pointer;font-size:12px;color:#a6bad7;font-weight:750;padding:7px 3px;line-height:1.4}.study-folder-links{padding-left:6px}.study-folder-links .study-link{padding:7px 6px;font-size:12px;line-height:1.4}
