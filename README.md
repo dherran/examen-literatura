@@ -1,10 +1,23 @@
-# Literatura Universal · 1.º de Bachillerato
+# Centro de estudio · 1.º de Bachillerato
+
+## [Abrir centro de estudio en Netlify](https://examen-literatura.netlify.app/inicio/)
+
+[![Entrar al centro de estudio](https://img.shields.io/badge/Abrir-Centro%20de%20estudio-2456B8?style=for-the-badge)](https://examen-literatura.netlify.app/inicio/)
+
+| Asignatura | Apuntes | Examen |
+| --- | --- | --- |
+| Literatura | [Apuntes](https://examen-literatura.netlify.app/apuntes.html) | [Examen](https://examen-literatura.netlify.app/) |
+| Economía | [Apuntes](https://examen-literatura.netlify.app/economia/apuntes.html) | [Examen](https://examen-literatura.netlify.app/economia/) |
+
+La portada general está en `/inicio/` y el menú compartido está disponible en ambas asignaturas. Economía cuenta con 150 preguntas y apuntes digitales. Para ampliar el centro, edita `estudio/asignaturas.js`; para actualizar Economía, edita `economia/questions.js` o `economia/apuntes.html`. No es necesario crear otro proyecto en Netlify.
+
+## Guía original de Literatura Universal
 
 Plataforma de estudio con apuntes, PDF, 97 preguntas tipo test, 10 ejercicios de desarrollo y 2 comentarios de texto. Incluye corrección inmediata, explicaciones, filtros por tema y repaso de errores. Sitio estático: no necesita instalar Node.js, dependencias ni un servidor propio.
 
 ## 1. Archivos del proyecto
 
-Sube los seis archivos descomprimidos a la raíz del repositorio de GitHub, no el ZIP.
+Los siguientes archivos corresponden a Literatura y se conservan en la raíz. El centro general añade las carpetas `inicio/`, `estudio/` y `economia/`.
 
 ```text
 examen-literatura/
