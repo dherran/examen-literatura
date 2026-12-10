@@ -9,7 +9,7 @@
 [![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://examen-literatura.netlify.app/inicio/)
 
 ![Asignaturas](https://img.shields.io/badge/Asignaturas-6-2456B8)
-![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-427-26845D)
+![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-449-26845D)
 ![Etapa](https://img.shields.io/badge/Etapa-1.º_Bachillerato-526579)
 ![Estado](https://img.shields.io/badge/Estado-En_evolución-C18A35)
 
@@ -73,9 +73,9 @@ La individualización se realiza mediante la selección de contenidos y el acomp
 | Economía | [Apuntes](https://examen-literatura.netlify.app/economia/apuntes.html) | [Examen interactivo](https://examen-literatura.netlify.app/economia/) | 150 |
 | Inglés | [Temas y apuntes](https://examen-literatura.netlify.app/ingles/) | [Repaso global](https://examen-literatura.netlify.app/ingles/#repaso) | 18 |
 | Historia | [Temas y apuntes](https://examen-literatura.netlify.app/historia/) | [Repaso global](https://examen-literatura.netlify.app/historia/#repaso) | 43 |
-| Filosofía | [Temas y apuntes](https://examen-literatura.netlify.app/filosofia/) | [Examen global](https://examen-literatura.netlify.app/filosofia/#repaso) | 77 |
+| Filosofía | [Temas y apuntes](https://examen-literatura.netlify.app/filosofia/) | [Examen global](https://examen-literatura.netlify.app/filosofia/#repaso) | 99 |
 | Lengua | [Temas y apuntes](https://examen-literatura.netlify.app/lengua/) | [Examen global](https://examen-literatura.netlify.app/lengua/#repaso) | 42 |
-| **Total actual** | | | **427** |
+| **Total actual** | | | **449** |
 
 *Inventario de referencia: 10 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
 
@@ -173,7 +173,13 @@ Cada tema incluye explicaciones, estructuras, ejemplos y actividades. El repaso 
 - Evolución humana, hominización y humanización.
 - Diversidad cultural, globalización, innatismo y ambientalismo.
 
-Incluye 12 apartados, apuntes reformulados a partir de las fotografías facilitadas y 77 preguntas de opción múltiple con corrección inmediata. Se señalan los contenidos no fotografiados y las aclaraciones sobre formulaciones antiguas del manual.
+**Tema 7 · La reflexión filosófica sobre el ser humano y el sentido de la existencia**
+
+- La diosa Razón y la confianza ilustrada en el raciocinio.
+- Las cuatro humillaciones del ser humano: cosmológica, biológica, socioeconómica y psicológica.
+- Nietzsche: transmutación de los valores (ampliación con referencias).
+
+Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilitadas y 99 preguntas de opción múltiple con corrección inmediata. Se señalan los contenidos no fotografiados y las aclaraciones sobre formulaciones antiguas del manual.
 
 [Ir a Filosofía](https://examen-literatura.netlify.app/filosofia/)
 
