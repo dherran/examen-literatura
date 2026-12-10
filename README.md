@@ -8,8 +8,8 @@
 
 [![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://examen-literatura.netlify.app/inicio/)
 
-![Asignaturas](https://img.shields.io/badge/Asignaturas-5-2456B8)
-![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-385-26845D)
+![Asignaturas](https://img.shields.io/badge/Asignaturas-6-2456B8)
+![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-427-26845D)
 ![Etapa](https://img.shields.io/badge/Etapa-1.º_Bachillerato-526579)
 ![Estado](https://img.shields.io/badge/Estado-En_evolución-C18A35)
 
@@ -74,11 +74,12 @@ La individualización se realiza mediante la selección de contenidos y el acomp
 | Inglés | [Temas y apuntes](https://examen-literatura.netlify.app/ingles/) | [Repaso global](https://examen-literatura.netlify.app/ingles/#repaso) | 18 |
 | Historia | [Temas y apuntes](https://examen-literatura.netlify.app/historia/) | [Repaso global](https://examen-literatura.netlify.app/historia/#repaso) | 43 |
 | Filosofía | [Temas y apuntes](https://examen-literatura.netlify.app/filosofia/) | [Examen global](https://examen-literatura.netlify.app/filosofia/#repaso) | 77 |
-| **Total actual** | | | **385** |
+| Lengua | [Temas y apuntes](https://examen-literatura.netlify.app/lengua/) | [Examen global](https://examen-literatura.netlify.app/lengua/#repaso) | 42 |
+| **Total actual** | | | **427** |
 
 *Inventario de referencia: 10 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
 
-La [portada general](https://examen-literatura.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia y Filosofía, desplegar carpetas y subtemas.
+La [portada general](https://examen-literatura.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia, Filosofía y Lengua, desplegar carpetas y subtemas.
 
 <details>
 <summary><strong>📚 Literatura Universal</strong></summary>
@@ -178,22 +179,36 @@ Incluye 12 apartados, apuntes reformulados a partir de las fotografías facilita
 
 </details>
 
+<details>
+<summary><strong>✍️ Lengua Castellana</strong></summary>
+
+**Gramática · Perífrasis verbales**
+
+- Características, estructura y clasificación modal y tempoaspectual.
+- Técnicas de identificación: significado del auxiliar, sustitución, finalidad, pronombres y complementos.
+- Frases contrastadas, casos dudosos, ideas clave y modelos de respuesta para el examen.
+- 42 preguntas originales de opción múltiple con corrección inmediata y repaso por temas.
+
+[Ir a Lengua](https://examen-literatura.netlify.app/lengua/)
+
+</details>
+
 ## 4. Funcionalidades
 
 | Función | Disponibilidad actual |
 | --- | --- |
-| Portada común y navegación lateral | Cinco asignaturas; adaptable a móvil. |
+| Portada común y navegación lateral | Seis asignaturas; adaptable a móvil. |
 | Apuntes digitales | Todas las asignaturas. |
 | Test con corrección inmediata y explicación | Todas las asignaturas. |
 | Filtros temáticos y repaso de errores | Todas las asignaturas, con interfaces específicas. |
 | Ejercicios escritos con soluciones orientativas | Literatura e Historia. |
 | Cálculos, tablas y gráficas | Economía. |
-| Ejercicios integrados junto a los apuntes | Inglés, Historia y Filosofía. |
+| Ejercicios integrados junto a los apuntes | Inglés, Historia, Filosofía y Lengua. |
 | Puntuación y seguimiento local del progreso | Todas las asignaturas. |
 | Importación y exportación de resultados | Economía. |
-| Carpetas temáticas anidadas | Inglés, Historia y Filosofía. |
+| Carpetas temáticas anidadas | Inglés, Historia, Filosofía y Lengua. |
 
-En Inglés, Historia y Filosofía las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
+En Inglés, Historia, Filosofía y Lengua las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
 
 En Economía el modo de repaso conserva la puntuación del examen original. Literatura utiliza su propio sistema de rondas y seguimiento.
 
@@ -246,7 +261,7 @@ examen-literatura/
 │   ├── menu.js                # Menú lateral compartido
 │   ├── menu.css               # Estilos de navegación
 │   ├── contenido.css          # Diseño de apuntes y portada
-│   ├── temas.js               # Motor de ejercicios de Inglés, Historia y Filosofía
+│   ├── temas.js               # Motor de ejercicios de Inglés, Historia, Filosofía y Lengua
 │   └── temas.css              # Estilos de carpetas y ejercicios
 ├── economia/
 │   ├── index.html             # Examen
@@ -260,6 +275,8 @@ examen-literatura/
 ├── historia/
 │   └── index.html             # Temas, apuntes y banco de preguntas
 ├── filosofia/
+│   └── index.html             # Temas, apuntes y banco de preguntas
+├── lengua/
 │   └── index.html             # Temas, apuntes y banco de preguntas
 ├── index.html                 # Examen original de Literatura
 ├── preguntas.js               # Banco y actividades de Literatura
@@ -287,7 +304,8 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 | Actualizar Inglés | `ingles/index.html` |
 | Actualizar Historia | `historia/index.html` |
 | Actualizar Filosofía | `filosofia/index.html` |
-| Mejorar la práctica de Inglés, Historia y Filosofía | `estudio/temas.js`, `estudio/temas.css` |
+| Actualizar Lengua | `lengua/index.html` |
+| Mejorar la práctica de Inglés, Historia, Filosofía y Lengua | `estudio/temas.js`, `estudio/temas.css` |
 | Actualizar presentación, inventario y roadmap | `README.md` |
 
 ### Añadir una nueva asignatura
@@ -326,7 +344,7 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 }
 ```
 
-5. Crear los apartados e identificadores correspondientes a cada enlace. Para reutilizar el motor de ejercicios, tomar como plantilla Inglés, Historia o Filosofía, incluyendo `temas.js`, `temas.css`, los elementos de la interfaz y el bloque JSON de preguntas.
+5. Crear los apartados e identificadores correspondientes a cada enlace. Para reutilizar el motor de ejercicios, tomar como plantilla Inglés, Historia, Filosofía o Lengua, incluyendo `temas.js`, `temas.css`, los elementos de la interfaz y el bloque JSON de preguntas.
 6. Actualizar el README y comprobar los enlaces antes de publicar.
 
 ### Incorporar apuntes nuevos o ampliaciones
@@ -386,7 +404,7 @@ Insertar un objeto en el array `QUESTIONS`, con un identificador nuevo y único:
 </details>
 
 <details>
-<summary><strong>Inglés, Historia y Filosofía · index.html de cada asignatura</strong></summary>
+<summary><strong>Inglés, Historia, Filosofía y Lengua · index.html de cada asignatura</strong></summary>
 
 Añadir un objeto al array JSON incluido en `<script type="application/json" id="topic-data">`:
 
