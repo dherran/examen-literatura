@@ -1,0 +1,31 @@
+
+/* Buscador global: estilos aislados del examen y los apuntes */
+body.study-shell .study-search-trigger{display:flex;align-items:center;gap:8px;justify-content:flex-start;background:#ffffff12;color:#fff;border:1px solid #7590b6;border-radius:8px;padding:9px 10px;font:650 13px/1.3 system-ui,sans-serif;cursor:pointer;min-height:0;width:100%;margin:5px 0 0;text-align:left;box-shadow:none}
+body.study-shell .study-search-trigger:hover{background:#ffffff24}
+body.study-shell .study-search-trigger:focus-visible{outline:2px solid #a9d1ff;outline-offset:2px}
+body.study-shell .study-search-trigger-mobile{width:38px;height:36px;justify-content:center;padding:0;margin:0 10px 0 auto;flex:none}
+body.study-shell dialog.study-search-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(760px,calc(100vw - 28px));max-width:none;max-height:min(86vh,760px);overflow:auto;padding:22px;border:1px solid #d5deeb;border-radius:16px;background:#fff;color:#17243a;box-shadow:0 16px 70px #0005;font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.study-search-dialog::backdrop{background:#101b30b0}
+.study-search-dialog *{box-sizing:border-box}
+.study-search-dialog .study-search-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.study-search-dialog .study-search-header h2{color:#17243a;font:750 22px/1.25 system-ui,sans-serif;margin:0;padding:0;border:0}
+.study-search-dialog .study-search-close{border:1px solid #d5deeb;border-radius:8px;background:#fff;color:#17243a;font:24px/1 system-ui;padding:6px 11px;cursor:pointer;min-height:0}
+.study-search-dialog .study-search-form{display:block;margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+.study-search-dialog .study-search-label{display:block;color:#34465e;font:650 13px/1.4 system-ui;margin:9px 0 5px}
+.study-search-dialog .study-search-inputrow{display:flex;gap:8px;align-items:stretch}
+.study-search-dialog .study-search-input,.study-search-dialog .study-search-select{box-sizing:border-box;border:1px solid #9aacc3;background:#fff;color:#17243a;font:15px/1.4 system-ui;border-radius:8px;padding:10px;width:100%;min-width:0;margin:0;box-shadow:none}
+.study-search-dialog .study-search-submit{background:#2456b8;color:#fff;border:0;border-radius:8px;padding:10px 15px;font:650 14px/1.4 system-ui;cursor:pointer;min-height:0}
+.study-search-dialog .study-search-help,.study-search-dialog .study-search-status{color:#526579;font:13px/1.5 system-ui;margin:11px 0}
+.study-search-dialog .study-search-suggestions{display:flex;gap:6px;flex-wrap:wrap}
+.study-search-dialog .study-search-chip{border:1px solid #d4dfef;border-radius:999px;background:#f2f6fc;color:#2456b8;font:12px/1.4 system-ui;padding:5px 10px;cursor:pointer;min-height:0}
+.study-search-dialog .study-search-results{display:grid;gap:9px}
+.study-search-dialog a.study-search-result{display:flex;flex-direction:column;gap:4px;padding:13px;border:1px solid #dce4ef;border-radius:10px;color:#17243a;text-decoration:none;background:#fff;margin:0}
+.study-search-dialog a.study-search-result:hover{border-color:#2456b8;background:#f5f8ff}
+.study-search-dialog .study-search-subject{font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:750;color:#2456b8}
+.study-search-dialog .study-search-result-title{font-size:15px;line-height:1.35;color:#17243a}
+.study-search-dialog .study-search-excerpt{font-size:13px;line-height:1.5;color:#465870}
+.study-search-dialog .study-search-open{font-size:12px;font-weight:700;color:#2456b8}
+.study-search-dialog :focus-visible{outline:2px solid #2456b8;outline-offset:2px}
+body.study-shell .study-search-highlight{outline:3px solid #d99a2a!important;outline-offset:4px;background-color:#fff2c7!important;color:#17243a!important;scroll-margin-top:75px}
+@media(max-width:600px){body.study-shell dialog.study-search-dialog{padding:15px;max-height:88dvh}.study-search-dialog .study-search-header h2{font-size:19px}.study-search-dialog .study-search-input{font-size:16px}}
+@media print{.study-search-trigger,.study-search-dialog{display:none!important}.study-search-highlight{outline:none!important}}

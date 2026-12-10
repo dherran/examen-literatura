@@ -204,6 +204,7 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 | Función | Disponibilidad actual |
 | --- | --- |
 | Portada común y navegación lateral | Seis asignaturas; adaptable a móvil. |
+| Buscador global de apuntes | Disponible en inicio y todas las asignaturas; palabras clave o dudas, filtro por asignatura, fragmentos y enlaces al apartado exacto. |
 | Apuntes digitales | Todas las asignaturas. |
 | Test con corrección inmediata y explicación | Todas las asignaturas. |
 | Filtros temáticos y repaso de errores | Todas las asignaturas, con interfaces específicas. |
@@ -217,6 +218,12 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 En Inglés, Historia, Filosofía y Lengua las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
 
 En Economía el modo de repaso conserva la puntuación del examen original. Literatura utiliza su propio sistema de rondas y seguimiento.
+
+### Búsqueda rápida de dudas
+
+La lupa del menú (también visible en la barra superior móvil) abre un buscador de los apuntes de todas las asignaturas. Admite palabras clave o preguntas en lenguaje natural, ignora tildes y mayúsculas, incorpora algunas equivalencias terminológicas y permite filtrar por asignatura. Muestra fragmentos de los materiales reales y abre el apartado correspondiente, desplegándolo y resaltando el fragmento encontrado. También se abre con Ctrl/Cmd + K.
+
+La búsqueda es léxica, no un chatbot de IA: no inventa explicaciones ni garantiza resolver cualquier pregunta. Si no encuentra una coincidencia relevante, invita a reformularla. Consulta las páginas de apuntes del catálogo al abrirse, sin backend ni API de IA; las nuevas asignaturas siguen el mismo formato de apuntes para ser detectadas automáticamente. No consulta ni modifica las respuestas del alumnado.
 
 ## 5. Propuesta de utilización docente
 
@@ -266,6 +273,8 @@ examen-literatura/
 │   ├── asignaturas.js         # Catálogo y navegación por temas
 │   ├── menu.js                # Menú lateral compartido
 │   ├── menu.css               # Estilos de navegación
+│   ├── buscador.js            # Búsqueda de fragmentos en los apuntes
+│   ├── buscador.css           # Diseño de la búsqueda global
 │   ├── contenido.css          # Diseño de apuntes y portada
 │   ├── temas.js               # Motor de ejercicios de Inglés, Historia, Filosofía y Lengua
 │   └── temas.css              # Estilos de carpetas y ejercicios
@@ -303,6 +312,7 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 | Necesidad | Archivo |
 | --- | --- |
 | Añadir una asignatura o carpeta al menú | `estudio/asignaturas.js` |
+| Mejorar la búsqueda global | `estudio/buscador.js`, `estudio/buscador.css` |
 | Modificar el diseño común | `estudio/menu.css`, `estudio/contenido.css` |
 | Actualizar Literatura | `preguntas.js`, `apuntes.html`, `apuntes.pdf` |
 | Actualizar apuntes de Economía | `economia/apuntes.html` |
@@ -459,7 +469,7 @@ El archivo `netlify.toml` especifica el directorio de publicación. Para una pru
 - [ ] Identificadores y enlaces únicos y válidos.
 - [ ] Menú y portada actualizados si se añade una asignatura.
 - [ ] Ejercicios, corrección, filtros y guardado comprobados.
-- [ ] Navegación revisada en ordenador y móvil.
+- [ ] Navegación y búsqueda de apuntes revisadas en ordenador y móvil.
 - [ ] Inventario y documentación actualizados.
 - [ ] Commit con un mensaje descriptivo.
 - [ ] Último despliegue de Netlify marcado como Published.
