@@ -8,8 +8,8 @@
 
 [![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://centro-estudio-gabriel.netlify.app/inicio/)
 
-![Asignaturas](https://img.shields.io/badge/Asignaturas-4-2456B8)
-![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-308-26845D)
+![Asignaturas](https://img.shields.io/badge/Asignaturas-5-2456B8)
+![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-385-26845D)
 ![Etapa](https://img.shields.io/badge/Etapa-1.º_Bachillerato-526579)
 ![Estado](https://img.shields.io/badge/Estado-En_evolución-C18A35)
 
@@ -73,11 +73,12 @@ La individualización se realiza mediante la selección de contenidos y el acomp
 | Economía | [Apuntes](https://centro-estudio-gabriel.netlify.app/economia/apuntes.html) | [Examen interactivo](https://centro-estudio-gabriel.netlify.app/economia/) | 150 |
 | Inglés | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/ingles/) | [Repaso global](https://centro-estudio-gabriel.netlify.app/ingles/#repaso) | 18 |
 | Historia | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/historia/) | [Repaso global](https://centro-estudio-gabriel.netlify.app/historia/#repaso) | 43 |
-| **Total actual** | | | **308** |
+| Filosofía | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/filosofia/) | [Examen global](https://centro-estudio-gabriel.netlify.app/filosofia/#repaso) | 77 |
+| **Total actual** | | | **385** |
 
-*Inventario de referencia: 2 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
+*Inventario de referencia: 10 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
 
-La [portada general](https://centro-estudio-gabriel.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés e Historia, desplegar carpetas y subtemas.
+La [portada general](https://centro-estudio-gabriel.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia y Filosofía, desplegar carpetas y subtemas.
 
 <details>
 <summary><strong>📚 Literatura Universal</strong></summary>
@@ -155,22 +156,44 @@ Cada tema incluye explicaciones, estructuras, ejemplos y actividades. El repaso 
 
 </details>
 
+<details>
+<summary><strong>💭 Filosofía</strong></summary>
+
+**Filosofía: sentido e historia**
+
+- Filosofía contemporánea: corrientes y representantes.
+- Sentido y necesidad de la filosofía; críticas.
+- Vigencia de la actitud filosófica.
+
+**Tema 6 · Naturaleza y cultura en el ser humano**
+
+- Antropología filosófica y científica; antropología física y cultural.
+- Explicaciones preevolucionistas y evolucionistas.
+- Evolución humana, hominización y humanización.
+- Diversidad cultural, globalización, innatismo y ambientalismo.
+
+Incluye 12 apartados, apuntes reformulados a partir de las fotografías facilitadas y 77 preguntas de opción múltiple con corrección inmediata. Se señalan los contenidos no fotografiados y las aclaraciones sobre formulaciones antiguas del manual.
+
+[Ir a Filosofía](https://centro-estudio-gabriel.netlify.app/filosofia/)
+
+</details>
+
 ## 4. Funcionalidades
 
 | Función | Disponibilidad actual |
 | --- | --- |
-| Portada común y navegación lateral | Cuatro asignaturas; adaptable a móvil. |
+| Portada común y navegación lateral | Cinco asignaturas; adaptable a móvil. |
 | Apuntes digitales | Todas las asignaturas. |
 | Test con corrección inmediata y explicación | Todas las asignaturas. |
 | Filtros temáticos y repaso de errores | Todas las asignaturas, con interfaces específicas. |
 | Ejercicios escritos con soluciones orientativas | Literatura e Historia. |
 | Cálculos, tablas y gráficas | Economía. |
-| Ejercicios integrados junto a los apuntes | Inglés e Historia. |
+| Ejercicios integrados junto a los apuntes | Inglés, Historia y Filosofía. |
 | Puntuación y seguimiento local del progreso | Todas las asignaturas. |
 | Importación y exportación de resultados | Economía. |
-| Carpetas temáticas anidadas | Inglés e Historia. |
+| Carpetas temáticas anidadas | Inglés, Historia y Filosofía. |
 
-En Inglés e Historia las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
+En Inglés, Historia y Filosofía las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
 
 En Economía el modo de repaso conserva la puntuación del examen original. Literatura utiliza su propio sistema de rondas y seguimiento.
 
@@ -223,7 +246,7 @@ examen-literatura/
 │   ├── menu.js                # Menú lateral compartido
 │   ├── menu.css               # Estilos de navegación
 │   ├── contenido.css          # Diseño de apuntes y portada
-│   ├── temas.js               # Motor de ejercicios de Inglés e Historia
+│   ├── temas.js               # Motor de ejercicios de Inglés, Historia y Filosofía
 │   └── temas.css              # Estilos de carpetas y ejercicios
 ├── economia/
 │   ├── index.html             # Examen
@@ -235,6 +258,8 @@ examen-literatura/
 ├── ingles/
 │   └── index.html             # Temas, apuntes y banco de preguntas
 ├── historia/
+│   └── index.html             # Temas, apuntes y banco de preguntas
+├── filosofia/
 │   └── index.html             # Temas, apuntes y banco de preguntas
 ├── index.html                 # Examen original de Literatura
 ├── preguntas.js               # Banco y actividades de Literatura
@@ -261,12 +286,13 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 | Ampliar el test de Economía | `economia/questions.js` |
 | Actualizar Inglés | `ingles/index.html` |
 | Actualizar Historia | `historia/index.html` |
-| Mejorar la práctica de Inglés e Historia | `estudio/temas.js`, `estudio/temas.css` |
+| Actualizar Filosofía | `filosofia/index.html` |
+| Mejorar la práctica de Inglés, Historia y Filosofía | `estudio/temas.js`, `estudio/temas.css` |
 | Actualizar presentación, inventario y roadmap | `README.md` |
 
 ### Añadir una nueva asignatura
 
-1. Crear una carpeta con un nombre estable, sin espacios (por ejemplo, `filosofia/`).
+1. Crear una carpeta con un nombre estable, sin espacios (por ejemplo, `psicologia/`).
 2. Crear su `index.html` y organizar los apuntes por temas.
 3. Incorporar, dentro de `<head>`, los recursos compartidos:
 
@@ -281,26 +307,26 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 
 ```js
 {
-  id: 'filosofia',
-  name: 'Filosofía',
-  icon: 'F',
+  id: 'psicologia',
+  name: 'Psicología',
+  icon: 'P',
   description: 'Apuntes y actividades por temas.',
   links: [
-    { label: 'Temas y apuntes', href: '/filosofia/' },
-    { label: 'Test global', href: '/filosofia/#repaso' }
+    { label: 'Temas y apuntes', href: '/psicologia/' },
+    { label: 'Test global', href: '/psicologia/#repaso' }
   ],
   groups: [
     {
       label: 'Tema 1',
       links: [
-        { label: 'Introducción', href: '/filosofia/#introduccion' }
+        { label: 'Introducción', href: '/psicologia/#introduccion' }
       ]
     }
   ]
 }
 ```
 
-5. Crear los apartados e identificadores correspondientes a cada enlace. Para reutilizar el motor de ejercicios, tomar como plantilla Inglés o Historia, incluyendo `temas.js`, `temas.css`, los elementos de la interfaz y el bloque JSON de preguntas.
+5. Crear los apartados e identificadores correspondientes a cada enlace. Para reutilizar el motor de ejercicios, tomar como plantilla Inglés, Historia o Filosofía, incluyendo `temas.js`, `temas.css`, los elementos de la interfaz y el bloque JSON de preguntas.
 6. Actualizar el README y comprobar los enlaces antes de publicar.
 
 ### Incorporar apuntes nuevos o ampliaciones
@@ -360,7 +386,7 @@ Insertar un objeto en el array `QUESTIONS`, con un identificador nuevo y único:
 </details>
 
 <details>
-<summary><strong>Inglés e Historia · index.html de cada asignatura</strong></summary>
+<summary><strong>Inglés, Historia y Filosofía · index.html de cada asignatura</strong></summary>
 
 Añadir un objeto al array JSON incluido en `<script type="application/json" id="topic-data">`:
 
