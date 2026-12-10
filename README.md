@@ -6,7 +6,7 @@
 
 *Proyecto educativo · 1.º de Bachillerato · En desarrollo continuo*
 
-[![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://centro-estudio-gabriel.netlify.app/inicio/)
+[![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://examen-literatura.netlify.app/inicio/)
 
 ![Asignaturas](https://img.shields.io/badge/Asignaturas-5-2456B8)
 ![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-385-26845D)
@@ -69,16 +69,16 @@ La individualización se realiza mediante la selección de contenidos y el acomp
 
 | Asignatura | Materiales de estudio | Práctica y evaluación | Preguntas tipo test |
 | --- | --- | --- | ---: |
-| Literatura Universal | [Apuntes](https://centro-estudio-gabriel.netlify.app/apuntes.html) · [PDF](https://centro-estudio-gabriel.netlify.app/apuntes.pdf) | [Examen y actividades](https://centro-estudio-gabriel.netlify.app/) | 97 |
-| Economía | [Apuntes](https://centro-estudio-gabriel.netlify.app/economia/apuntes.html) | [Examen interactivo](https://centro-estudio-gabriel.netlify.app/economia/) | 150 |
-| Inglés | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/ingles/) | [Repaso global](https://centro-estudio-gabriel.netlify.app/ingles/#repaso) | 18 |
-| Historia | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/historia/) | [Repaso global](https://centro-estudio-gabriel.netlify.app/historia/#repaso) | 43 |
-| Filosofía | [Temas y apuntes](https://centro-estudio-gabriel.netlify.app/filosofia/) | [Examen global](https://centro-estudio-gabriel.netlify.app/filosofia/#repaso) | 77 |
+| Literatura Universal | [Apuntes](https://examen-literatura.netlify.app/apuntes.html) · [PDF](https://examen-literatura.netlify.app/apuntes.pdf) | [Examen y actividades](https://examen-literatura.netlify.app/) | 97 |
+| Economía | [Apuntes](https://examen-literatura.netlify.app/economia/apuntes.html) | [Examen interactivo](https://examen-literatura.netlify.app/economia/) | 150 |
+| Inglés | [Temas y apuntes](https://examen-literatura.netlify.app/ingles/) | [Repaso global](https://examen-literatura.netlify.app/ingles/#repaso) | 18 |
+| Historia | [Temas y apuntes](https://examen-literatura.netlify.app/historia/) | [Repaso global](https://examen-literatura.netlify.app/historia/#repaso) | 43 |
+| Filosofía | [Temas y apuntes](https://examen-literatura.netlify.app/filosofia/) | [Examen global](https://examen-literatura.netlify.app/filosofia/#repaso) | 77 |
 | **Total actual** | | | **385** |
 
 *Inventario de referencia: 10 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
 
-La [portada general](https://centro-estudio-gabriel.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia y Filosofía, desplegar carpetas y subtemas.
+La [portada general](https://examen-literatura.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia y Filosofía, desplegar carpetas y subtemas.
 
 <details>
 <summary><strong>📚 Literatura Universal</strong></summary>
@@ -90,7 +90,7 @@ La [portada general](https://centro-estudio-gabriel.netlify.app/inicio/) reúne 
 - 97 preguntas tipo test, 10 ejercicios de desarrollo y 2 propuestas de comentario de texto.
 - Respuestas orientativas para contrastar las actividades escritas.
 
-[Ir a Literatura](https://centro-estudio-gabriel.netlify.app/)
+[Ir a Literatura](https://examen-literatura.netlify.app/)
 
 </details>
 
@@ -106,7 +106,7 @@ La [portada general](https://centro-estudio-gabriel.netlify.app/inicio/) reúne 
 
 Incluye apuntes con fórmulas, tablas, gráficas y ejemplos, y un banco de 150 preguntas teóricas y prácticas distribuido en ocho bloques. Se puede practicar el examen completo o repasar preguntas contestadas y errores.
 
-[Ir a Economía](https://centro-estudio-gabriel.netlify.app/economia/)
+[Ir a Economía](https://examen-literatura.netlify.app/economia/)
 
 </details>
 
@@ -124,7 +124,7 @@ Incluye apuntes con fórmulas, tablas, gráficas y ejemplos, y un banco de 150 p
 
 Cada tema incluye explicaciones, estructuras, ejemplos y actividades. El repaso global reúne 18 preguntas.
 
-[Ir a Inglés](https://centro-estudio-gabriel.netlify.app/ingles/)
+[Ir a Inglés](https://examen-literatura.netlify.app/ingles/)
 
 </details>
 
@@ -152,7 +152,7 @@ Cada tema incluye explicaciones, estructuras, ejemplos y actividades. El repaso 
 - Esquema general, cronología y preguntas de desarrollo con respuestas orientativas.
 - 43 preguntas interactivas repartidas por temas.
 
-[Ir a Historia](https://centro-estudio-gabriel.netlify.app/historia/)
+[Ir a Historia](https://examen-literatura.netlify.app/historia/)
 
 </details>
 
@@ -174,7 +174,7 @@ Cada tema incluye explicaciones, estructuras, ejemplos y actividades. El repaso 
 
 Incluye 12 apartados, apuntes reformulados a partir de las fotografías facilitadas y 77 preguntas de opción múltiple con corrección inmediata. Se señalan los contenidos no fotografiados y las aclaraciones sobre formulaciones antiguas del manual.
 
-[Ir a Filosofía](https://centro-estudio-gabriel.netlify.app/filosofia/)
+[Ir a Filosofía](https://examen-literatura.netlify.app/filosofia/)
 
 </details>
 
@@ -419,13 +419,13 @@ Configuración de referencia:
 
 | Parámetro | Valor |
 | --- | --- |
-| Proyecto | centro-estudio-gabriel |
+| Proyecto | examen-literatura |
 | Rama de producción | `main` |
 | Directorio base | Raíz del repositorio |
 | Comando de compilación | Vacío |
 | Directorio de publicación | `.` |
 | Variables de entorno | No necesarias |
-| URL general | https://centro-estudio-gabriel.netlify.app/inicio/ |
+| URL general | https://examen-literatura.netlify.app/inicio/ |
 
 El archivo `netlify.toml` especifica el directorio de publicación. Para una prueba local, desde la raíz se puede utilizar `python -m http.server 8000` y abrir `http://localhost:8000/inicio/` (requiere Python; no forma parte del despliegue de Netlify).
 
@@ -495,6 +495,6 @@ El contenido, la estructura y las funcionalidades están sujetos a revisión y a
 
 *Una herramienta de apoyo para enseñar, aprender y seguir mejorando.*
 
-[Volver a la plataforma](https://centro-estudio-gabriel.netlify.app/inicio/)
+[Volver a la plataforma](https://examen-literatura.netlify.app/inicio/)
 
 </div>
