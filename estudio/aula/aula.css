@@ -1,0 +1,48 @@
+:root{--aula-bg:#f4f6fa;--aula-panel:#fff;--aula-ink:#17243a;--aula-muted:#4b6178;--aula-line:#bbcbdf;--aula-link:#204e99;--aula-accent:#204e99;--aula-action-text:#fff}
+.aula{color:inherit;max-width:1130px}
+.aula-header{padding:1.55rem;background:#173655;color:#f5f9ff;border-radius:1rem;margin-bottom:1rem}
+.aula-header h1{margin:.05em 0 .23em}
+.aula-header p{margin:0 0 .7rem}
+.aula-header nav,.aula-actions{display:flex;flex-wrap:wrap;gap:.45rem}
+.aula-header nav a{padding:.4rem .65rem;color:#eff7ff!important;font-weight:650;text-decoration:none;border:1px solid #799ab8;border-radius:.45rem}
+.aula-header nav a[aria-current=page]{background:#e8f4ff;color:#173655!important}
+.aula-panel{min-width:0;background:var(--aula-panel,#fff);border:1px solid var(--aula-line,#bbcbdf);padding:clamp(.8rem,3vw,1.3rem);margin:.7rem 0;border-radius:.65rem}
+.aula-panel :is(h2,h3){margin:0 0 .5rem}
+.aula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.75rem}
+.aula-field{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.aula-control{min-height:2.65rem;max-width:100%;border:1px solid var(--aula-line,#9aafc9);border-radius:.4rem;background:var(--aula-panel,#fff);color:var(--aula-ink,#17243a);padding:.38rem .55rem;font:inherit}
+.aula textarea{width:100%;min-height:5rem;resize:vertical}
+.aula-button{display:inline-flex;align-items:center;justify-content:center;min-height:2.65rem;padding:.4rem .72rem;background:var(--aula-accent,#204e99);color:var(--aula-action-text,#fff);border:1px solid transparent;border-radius:.42rem;font:inherit;font-weight:650;text-decoration:none;cursor:pointer}
+.aula-button.secondary{background:var(--aula-panel,#fff);color:var(--aula-link,#204e99);border-color:var(--aula-line,#9aafc9)}
+.aula-button:disabled{opacity:.55;cursor:default}
+.aula :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.aula-status:empty{display:none}
+.aula-status{padding:.5rem .75rem;border-left:3px solid var(--aula-accent,#204e99)}
+.aula-muted{color:var(--aula-muted,#4b6178)}
+.aula :is(.aula-panel,.aula-status){overflow-wrap:anywhere}
+.aula-table-wrap{overflow:auto;max-width:100%}
+.aula-table{border-collapse:collapse;width:100%;font-size:.94rem}
+.aula-table caption{text-align:left;font-weight:700}
+.aula-table :is(th,td){text-align:left;padding:.42rem .55rem;border-bottom:1px solid var(--aula-line,#bbcbdf);vertical-align:top}
+.aula-table th{white-space:nowrap}
+.aula-options{display:grid;gap:.3rem}
+.aula-option{display:flex;align-items:start;gap:.45rem;min-height:2.65rem;padding:.35rem .5rem;border:1px solid var(--aula-line,#bbcbdf);border-radius:.4rem}
+.aula-option input{margin:.45rem 0 0;min-width:1rem}
+.aula-fieldset{min-width:0;border:0;padding:0;margin:0 0 .6rem}
+.aula-fieldset legend{font-weight:700;padding:0;margin-bottom:.6rem}
+.aula-jump{display:flex;gap:.3rem;flex-wrap:wrap;padding:0;list-style:none}
+.aula-jump button{min-width:2.5rem;padding:.25rem}
+.aula-jump button[aria-current=step]{outline:2px solid currentColor;outline-offset:1px}
+.aula-bars{display:grid;gap:.35rem}
+.aula-bars label{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 4rem;gap:.4rem;align-items:center}
+.aula-bars meter{width:100%;height:.9rem}
+.aula details summary{cursor:pointer;font-weight:650}
+.aula .aula-actions{margin-top:.65rem}
+@media(max-width:520px){.aula{padding:1rem .75rem}.aula-header{padding:.9rem}.aula-header nav a{font-size:.9rem}}
+@media print{.aula-header nav,.aula-actions,.aula form,.study-nav,.study-mobile,.study-skip{display:none!important}.aula,.aula-panel,.aula-header{color:#111!important;background:#fff!important;padding:.35rem}.aula-panel{border-color:#aaa}}
+.aula-field input[type=checkbox]{align-self:flex-start;width:1.2rem;min-height:1.2rem;margin:.25rem .25rem .55rem}
+.aula dd{margin-bottom:.55rem;margin-inline-start:1rem}
+.aula-stimulus{max-width:28rem;overflow:auto;margin:.5rem 0 1rem}
+.aula-stimulus table{border-collapse:collapse}
+.aula-stimulus :is(th,td){padding:.2rem .65rem;border:1px solid var(--aula-line)}
+.aula-stimulus svg{display:block;width:100%;height:auto;background:#fff;border-radius:.4rem}

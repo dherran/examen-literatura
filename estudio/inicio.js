@@ -1,6 +1,7 @@
 (() => {
   'use strict';
 
+  const t = window.GabrielUI.t;
   const config = window.STUDY_CONFIG;
   const content = window.StudyContent;
   const subjects = document.getElementById('study-subjects');
@@ -76,13 +77,14 @@
     const card = element('article', null, 'portal-course');
     const title = element('h3', subject.name);
     const description = element('p', subject.description);
-    const inventory = element('p', 'Consultando el banco y los apuntes…', 'portal-inventory');
+    const inventory = element('p', t('consulting'), 'portal-inventory');
     const progress = element('div', null, 'portal-progress');
     const actions = element('div', null, 'portal-actions');
     actions.append(
-      link('Apuntes', subject.notes),
-      link('Ideas clave', subject.keys),
-      link('Examen', subject.exam, 'portal-exam'),
+      link(t('notes'), subject.notes),
+      link(t('keyIdeas'), subject.keys),
+      link(t('quiz'), subject.exam, 'portal-exam'),
+      link(t('aula'), '/aula/?vista=study&asignatura=' + encodeURIComponent(subject.id)),
     );
     card.append(title, description, inventory, progress, actions);
     subjects.append(card);
@@ -104,8 +106,8 @@
     const count = notes?.sections.filter(section => !section.hasAttribute('data-study-supplement')).length;
     const labels = new Map(notes?.sections.map(section => [section.id, content.title(section)]));
     nodes.inventory.textContent = [
-      count === undefined ? 'Apartados sin consultar' : count + ' apartados',
-      questions ? questions.length + ' preguntas' : 'Banco sin consultar',
+      count === undefined ? t('sectionUnavailable') : count + ' ' + t('sections'),
+      questions ? questions.length + ' ' + t('questions') : t('bankUnavailable'),
     ].join(' · ');
     return { subject, questions, count, labels, nodes };
   }
@@ -124,7 +126,7 @@
     nodes.progress.append(
       meter,
       element('p', actual.length + '/' + questions.length + ' contestadas · ' + correct + ' aciertos' +
-        (extra ? ' · ' + extra + ' de recuperación o ejemplo' : '')),
+        (extra ? ' · ' + extra + ' ' + t('recoveryExample') : '')),
     );
 
     const mistakes = new Map();
@@ -147,12 +149,13 @@
     const path = last.href.split('#')[0];
     if (![subject.notes, subject.exam].some(href => content.route(href) === path)) return;
     resume.href = last.href;
-    resume.textContent = 'Continuar · ' + subject.name;
+    resume.removeAttribute('data-i18n');
+    resume.textContent = t('continue') + ' · ' + subject.name;
     resume.hidden = false;
   }
 
   async function render() {
-    overview.textContent = 'Cargando el inventario de estudio…';
+    overview.textContent = t('loadingInventory');
     showResume();
     const data = await Promise.all(config.subjects.map(subject => load(subject, course(subject))));
     const stats = data.map(paintCourse);
@@ -162,14 +165,14 @@
     const right = stats.reduce((sum, item) => sum + item.correct, 0);
     const extra = stats.reduce((sum, item) => sum + item.extra, 0);
     const incomplete = data.some(item => item.count === undefined || !item.questions);
-    overview.textContent = sections + ' apartados · ' + total + ' preguntas · ' + answered + ' contestadas · ' + right + ' aciertos' +
-      (extra ? ' · ' + extra + ' de recuperación o ejemplo' : '') + (incomplete ? '. Inventario parcial.' : '.');
+    overview.textContent = sections + ' ' + t('sections') + ' · ' + total + ' ' + t('questions') + ' · ' + answered + ' ' + t('answered') + ' · ' + right + ' ' + t('hits') +
+      (extra ? ' · ' + extra + ' ' + t('recoveryExample') : '') + (incomplete ? '. ' + t('partialInventory') + '.' : '.');
 
     const next = stats.flatMap(item => item.reinforcement).sort((a, b) => b.errors - a.errors).slice(0, 4);
-    reviewMessage.textContent = next.length ? '' : 'Aún no hay errores registrados que sugieran un apartado de repaso.';
+    reviewMessage.textContent = next.length ? '' : t('noReview');
     for (const item of next) {
       const entry = element('li');
-      entry.append(link(item.label, item.href), element('span', item.subject + ' · ' + item.errors + (item.errors === 1 ? ' error' : ' errores')));
+      entry.append(link(item.label, item.href), element('span', item.subject + ' · ' + item.errors + ' ' + t(item.errors === 1 ? 'error' : 'errors').toLowerCase()));
       review.append(entry);
     }
   }

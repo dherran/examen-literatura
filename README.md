@@ -15,6 +15,8 @@
 
 Apuntes digitales · Práctica por temas · Evaluación formativa · Repaso de errores
 
+[English](README.en.md) · [Deutsch](README.de.md)
+
 </div>
 
 ---
@@ -212,7 +214,10 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 | Cálculos, tablas y gráficas | Economía. |
 | Ejercicios integrados junto a los apuntes | Inglés, Historia, Filosofía y Lengua. |
 | Puntuación y seguimiento local del progreso | Todas las asignaturas. |
-| Importación y exportación de resultados | Economía. |
+| Importación y exportación de resultados | Las seis asignaturas en el aula. Economía mantiene también su formato de la ruta original. |
+| Aula común | Siete modalidades, historial, flashcards, repaso espaciado y 18 actividades adicionales. |
+| Paneles locales | Seguimiento del alumno, registros docentes e instrumentos de investigación. |
+| Presentación y acceso | Interfaz principal en español, inglés y alemán, tema oscuro y escala de texto. |
 | Navegación por apartados | Todas las asignaturas. |
 
 En Inglés, Historia, Filosofía y Lengua las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
@@ -224,6 +229,12 @@ En Economía el modo de repaso conserva la puntuación del examen original. Lite
 La lupa del menú (también visible en la barra superior móvil) abre un buscador de los apuntes de todas las asignaturas. Admite palabras clave o preguntas en lenguaje natural, ignora tildes y mayúsculas, incorpora algunas equivalencias y abreviaturas, admite una errata de edición o transposición y permite filtrar por asignatura y tema. Muestra fragmentos de los materiales reales y abre el apartado correspondiente, desplegándolo y resaltando el fragmento encontrado. También se abre con Ctrl/Cmd + K.
 
 La búsqueda léxica devuelve fragmentos de los apuntes. Si la consulta no tiene coincidencias relevantes, invita a reformularla. Se ejecuta en el navegador, sin API de IA y con los documentos del catálogo. Las páginas de las distribuciones históricas disponen de la lupa cuando están servidas dentro del sitio.
+
+### Aula, perfiles e informes
+
+El [aula](https://examen-literatura.netlify.app/aula/) añade un motor compartido al banco de 449 preguntas originales. Las 18 actividades adicionales incluyen verdadero o falso, completar, relacionar, clasificar y desarrollo orientativo. El panel «Mi progreso» muestra historial, dominio estimado y próximas revisiones. Configuración centraliza idioma, apariencia, códigos de perfil, exportación y recuperación. Recursos incluye el asistente extractivo, materiales docentes y el portfolio internacional.
+
+Consulta la [guía del aula](docs/aula.md), [arquitectura y mantenimiento](docs/arquitectura.md), [privacidad y recuperación](docs/privacidad.md) y [metodología de investigación](docs/investigacion.md).
 
 ## 5. Propuesta de utilización docente
 
@@ -237,7 +248,7 @@ Se pueden revisar los apuntes del tema, explicar un concepto con un ejemplo dife
 
 ### Después de la sesión · Consolidar
 
-El alumnado puede practicar de forma autónoma, repetir preguntas y consultar las explicaciones. El docente puede revisar los resultados en una sesión posterior, mediante la pantalla del estudiante o, en Economía, mediante la exportación de progreso.
+El alumnado puede practicar de forma autónoma, repetir preguntas y consultar las explicaciones. El docente puede revisar los resultados en una sesión posterior, mediante el panel del estudiante o la importación voluntaria de resultados en el panel docente.
 
 ### Ejemplo de atención individualizada
 
@@ -267,9 +278,11 @@ Sitio estático construido con HTML, CSS y JavaScript, sin dependencias de compi
 
 ```text
 examen-literatura/
+├── aula/index.html            # Práctica común y paneles locales
 ├── inicio/
 │   └── index.html             # Portada general
 ├── estudio/
+│   ├── aula/                  # Motor, adaptadores, paneles y actividades
 │   ├── asignaturas.js         # Catálogo y navegación por temas
 │   ├── contenido.js           # Fuentes de apuntes y apertura de apartados
 │   ├── inicio.js              # Inventario y resumen local de portada
@@ -432,10 +445,10 @@ El identificador debe ser único y estable; `topic` debe coincidir con el tema y
 
 ## 8. Publicación y comprobaciones
 
-El proyecto ya está conectado a Netlify. No es necesario crear otro proyecto por cada asignatura.
+El proyecto ya está conectado a Netlify. Los proyectos examen-literatura y centro-estudio-gabriel han generado vistas previas desde este repositorio. La configuración de ambas integraciones puede afectar al consumo de créditos.
 
 ```text
-Edición y pruebas → Pull request a main → Aprobación de Diego → Integración autorizada → Netlify
+Edición y pruebas locales → Una pull request a main → Integración autorizada → Netlify
 ```
 
 Configuración de referencia:
@@ -462,7 +475,7 @@ Abre `http://127.0.0.1:3000/inicio/`. En otra terminal, desde la raíz y con Pla
 qa_dir=$(mktemp -d)
 npm install --prefix "$qa_dir" --no-save playwright
 "$qa_dir/node_modules/.bin/playwright" install chromium
-NODE_PATH="$qa_dir/node_modules" node --test tests/fase1.cjs
+NODE_PATH="$qa_dir/node_modules" node --test tests/fase1.cjs tests/aula.cjs tests/datos.mjs
 ```
 
 Si ya tienes Chromium, pasa su ruta como `STUDY_CHROMIUM` y usa el Playwright instalado. `STUDY_TEST_URL` permite usar otro servidor estático de pruebas. La suite crea contextos aislados y comprueba la conservación del progreso al cancelar una recuperación o usar dos pestañas de Economía en el mismo origen. Los avisos de cambio de progreso indican cuándo recargar una pestaña histórica.
@@ -476,7 +489,7 @@ Si ya tienes Chromium, pasa su ruta como `STUDY_CHROMIUM` y usa el Playwright in
 - [ ] Navegación y búsqueda de apuntes revisadas en ordenador y móvil.
 - [ ] Inventario y documentación actualizados.
 - [ ] Commit con un mensaje descriptivo.
-- [ ] Revisión de Diego antes de integrar en `main`. Si se autorizó publicar, verificar el estado del despliegue.
+- [ ] Autorización de Diego para integrar en `main`. Verificar las comprobaciones críticas y el estado del despliegue automático.
 
 Si la web no refleja los cambios, revisar la rama vinculada, el estado del despliegue y recargar la página. Si aparece un 404, comprobar que el archivo existe dentro del directorio publicado y que la ruta del enlace coincide.
 
@@ -485,7 +498,7 @@ Agrupar cambios relacionados en un solo commit cuando sea posible, para evitar d
 ## 9. Privacidad, límites y uso responsable
 
 - El repositorio y la web son públicos: no introducir nombres, calificaciones identificables, datos de contacto ni información personal del alumnado en el código o en los materiales publicados.
-- No hay cuentas de estudiante ni un panel centralizado de seguimiento docente. El almacenamiento del progreso es local, por navegador y dominio; no se sincroniza automáticamente entre dispositivos.
+- El aula y el panel docente guardan datos por navegador y dominio. La transferencia entre dispositivos se hace mediante archivos y confirmación de importación.
 - Economía comienza vacía en perfiles nuevos del centro. Conserva la carga voluntaria de 27 respuestas de ejemplo y la recuperación de 71 respuestas reconstruidas. La recuperación voluntaria de Filosofía conserva las demás respuestas y señala los resultados comunicados que añadió. Los registros locales antiguos pueden carecer de marca de procedencia.
 - Las actividades escritas de Literatura e Historia ofrecen respuestas orientativas, no una calificación automática de la expresión escrita.
 - Los bancos de preguntas y sus soluciones son accesibles desde el código de la web. Los tests se destinan al estudio y la evaluación formativa, no a exámenes oficiales con garantías de seguridad.
@@ -496,17 +509,17 @@ No se atribuye al proyecto una mejora demostrada del rendimiento académico: su 
 
 ## 10. Líneas de desarrollo futuro
 
-Consulta el [roadmap por fases](docs/roadmap.md), la [auditoría técnica y funcional](docs/auditoria-fase-1.md) y el [historial de cambios](CHANGELOG.md).
+Consulta el [roadmap por fases](docs/roadmap.md), la [auditoría técnica y funcional](docs/auditoria-fase-1.md), el [informe de la entrega integral](docs/entrega-integral.md) y el [historial de cambios](CHANGELOG.md).
 
 | Línea | Situación |
 | --- | --- |
 | Añadir nuevas asignaturas y niveles | Prevista |
 | Ampliar apuntes y bancos de preguntas de temas existentes | En evolución |
-| Incorporar actividades de desarrollo y práctica adicional | Prevista |
-| Unificar formatos de ejercicios y navegación temática | Posible mejora |
+| Ampliar el repertorio de actividades y calibrar la dificultad | En evolución |
+| Extender a las rutas originales la experiencia común del aula | En evolución |
 | Mejorar accesibilidad y experiencia en móviles | Revisión continua |
-| Explorar itinerarios de refuerzo y seguimiento individual | Posible mejora |
-| Explorar informes docentes o sincronización entre dispositivos | Pendiente de diseño y garantías de privacidad |
+| Evaluar los criterios locales de refuerzo y seguimiento | Revisión pedagógica futura |
+| Sincronización, autenticación e IA generativa | Preparación técnica. Requieren autorización y garantías de privacidad |
 | Evaluar la utilidad pedagógica con evidencias de aprendizaje | Prevista |
 
 Estas líneas son propuestas, no funcionalidades ya implementadas ni compromisos de fechas.
