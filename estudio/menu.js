@@ -2,6 +2,7 @@
   'use strict';
 
   const config = window.STUDY_CONFIG;
+  const t = window.GabrielUI.t;
   const content = window.StudyContent;
   const element = (tag, className, label) => {
     const node = document.createElement(tag);
@@ -11,7 +12,7 @@
   };
   const nav = element('nav', 'study-nav');
   nav.id = 'study-navigation';
-  nav.setAttribute('aria-label', 'Centro de estudio');
+  nav.setAttribute('aria-label', window.GabrielUI.preferences().lang === 'es' ? 'Centro de estudio' : t('brand'));
   const here = content.route(location.href);
 
   function link(label, href, className) {
@@ -23,7 +24,7 @@
   function updateCurrent() {
     const hash = content.fragmentId();
     const topic = document.getElementById(hash)?.closest('.lesson, .study-note, .topic-unit');
-    const links = [...nav.querySelectorAll('a')].filter(a => content.route(a.href) === here && a.className !== 'study-brand');
+    const links = [...nav.querySelectorAll('a')].filter(a => content.route(a.href) === here && (!a.search || a.search === location.search) && a.className !== 'study-brand');
     const exact = links.find(a => a.hash && (a.hash.slice(1) === hash || a.hash.slice(1) === topic?.id));
     const active = exact || links.find(a => !a.hash);
     nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
@@ -43,14 +44,16 @@
     return node;
   }
 
-  nav.append(link('Centro de estudio Gabriel', config.home, 'study-brand'), link('Inicio', config.home, 'study-home-link'));
+  nav.append(link(t('brand'), config.home, 'study-brand'), link(t('home'), config.home, 'study-home-link'),
+    link(t('aula'), '/aula/', 'study-link'));
   for (const subject of config.subjects) {
     const entry = element('details', 'study-subject');
     const links = element('div', 'study-links');
     links.append(
-      link('Apuntes', subject.notes, 'study-link'),
-      link('Ideas clave', subject.keys, 'study-link'),
-      link('Examen', subject.exam, 'study-link'),
+      link(t('notes'), subject.notes, 'study-link'),
+      link(t('keyIdeas'), subject.keys, 'study-link'),
+      link(t('quiz'), subject.exam, 'study-link'),
+      link(t('aula'), '/aula/?vista=study&asignatura=' + encodeURIComponent(subject.id), 'study-link'),
     );
     const loadTopics = async () => {
       if (!entry.open) return;
@@ -69,15 +72,15 @@
   }
 
   const top = element('div', 'study-mobile');
-  const toggle = element('button', 'study-toggle', '☰ Asignaturas');
+  const toggle = element('button', 'study-toggle', '☰ ' + t('subjects'));
   toggle.type = 'button';
   toggle.setAttribute('aria-expanded', 'false');
   toggle.setAttribute('aria-controls', nav.id);
-  top.append(toggle, link('Inicio', config.home, 'study-mobile-home'));
+  top.append(toggle, link(t('home'), config.home, 'study-mobile-home'));
   const main = document.querySelector('main');
   if (!main.id) main.id = 'study-main';
   main.tabIndex = -1;
-  const skip = link('Saltar al contenido', '#' + main.id, 'study-skip');
+  const skip = link(t('skip'), '#' + main.id, 'study-skip');
   skip.addEventListener('click', () => main.focus({ preventScroll: true }));
   document.body.classList.add('study-shell');
   document.body.prepend(skip, top, nav);

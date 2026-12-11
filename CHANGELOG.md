@@ -1,6 +1,14 @@
 # Historial de cambios
 
-## Fase 1 · Revisión para integración
+## Desarrollo integral · Fases 2 a 7
+
+- Aula para seis asignaturas con siete modalidades, historial, temporizador, estadísticas y 18 actividades nuevas.
+- Repaso espaciado, flashcards, objetivos e itinerarios de refuerzo con reglas publicadas.
+- Panel docente local, comparaciones, instrumentos de investigación y exportación a JSON, CSV y PDF mediante impresión.
+- Perfiles locales, copias portables y restauración en claves vacías. Los resultados históricos y sus procedencias se conservan.
+- Interfaz principal y portfolio en tres idiomas, modo oscuro, escala de texto y asistente extractivo con referencias.
+
+## Fase 1
 
 - Portada con búsqueda directa, inventario automático, progreso, continuidad de estudio y sugerencias de refuerzo.
 - Navegación jerárquica, acceso visible desde la raíz y buscador en las páginas históricas servidas dentro del centro.

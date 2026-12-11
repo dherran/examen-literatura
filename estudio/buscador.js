@@ -2,6 +2,7 @@
   'use strict';
 
   const config = window.STUDY_CONFIG;
+  const t = window.GabrielUI.t;
   const content = window.StudyContent;
   const nav = document.getElementById('study-navigation');
   const normalize = text => content.clean(text).normalize('NFD')
@@ -17,11 +18,11 @@
   const terms = text => new Set(split(text).map(stem));
   const hasPhrase = (text, phrase) => (' ' + text + ' ').includes(' ' + phrase + ' ');
   const aliases = [
-    ['fpp', 'frontera de posibilidades de produccion'],
+    ['fpp', 'frontera de posibilidades de produccion', 'ppf', 'production possibility frontier', 'produktionsmoglichkeitsgrenze'],
     ['rsc', 'responsabilidad social corporativa'],
     ['coste marginal', 'costo marginal', 'costes marginales', 'costos marginales'],
     ['coste de oportunidad', 'costo de oportunidad'],
-    ['hominizacion', 'evolucion biologica humana'],
+    ['hominizacion', 'evolucion biologica humana', 'hominisation', 'human evolution', 'menschwerdung'],
     ['humillaciones', 'heridas narcisistas'],
     ['transmutacion', 'transvaloracion', 'reevaluacion de los valores'],
     ['perifrasis verbal', 'perifrasis verbales', 'nucleo verbal complejo'],
@@ -32,6 +33,8 @@
     ['going to', 'be going to'],
     ['revoluciones liberales', 'oleadas revolucionarias'],
     ['sufragio censitario', 'voto restringido por renta'],
+    ['metafora', 'metaphor', 'metapher'],
+    ['perifrasis verbal', 'verbal periphrasis', 'verbalperiphrase'],
   ];
 
   const blockSelector = 'h2,h3,h4,p,li,tr,.study-formula,.study-example,blockquote,dt,dd,figcaption';
@@ -187,10 +190,10 @@
   dialog.id = 'study-search-dialog';
   dialog.setAttribute('aria-labelledby', 'study-search-title');
   const header = element('div', 'study-search-header');
-  const title = element('h2', '', 'Buscar en los apuntes');
+  const title = element('h2', '', t('searchNotes'));
   title.id = 'study-search-title';
   const close = button('study-search-close', '×');
-  close.setAttribute('aria-label', 'Cerrar buscador');
+  close.setAttribute('aria-label', t('closeSearch'));
   header.append(title, close);
 
   const form = element('form', 'study-search-form');
@@ -202,7 +205,7 @@
   input.autocomplete = 'off';
   input.maxLength = 220;
   input.setAttribute('enterkeyhint', 'search');
-  const submit = element('button', 'study-search-submit', 'Buscar');
+  const submit = element('button', 'study-search-submit', t('search'));
   submit.type = 'submit';
   inputRow.append(input, submit);
 
@@ -217,16 +220,16 @@
   const filters = element('div', 'study-search-filters');
   const subject = element('select', 'study-search-select');
   subject.id = 'study-search-subject';
-  options(subject, [['', 'Todas las asignaturas'], ...config.subjects.map(item => [item.id, item.name])]);
+  options(subject, [['', t('allSubjects')], ...config.subjects.map(item => [item.id, item.name])]);
   const topic = element('select', 'study-search-select');
   topic.id = 'study-search-topic';
-  options(topic, [['', 'Todos los apartados']]);
-  for (const [text, field] of [['Asignatura', subject], ['Tema o apartado', topic]]) {
+  options(topic, [['', t('allTopics')]]);
+  for (const [text, field] of [[t('subject'), subject], [t('topic'), topic]]) {
     const group = element('div');
     group.append(label(text, field), field);
     filters.append(group);
   }
-  form.append(label('Palabra clave o pregunta', input), inputRow, filters);
+  form.append(label(t('query'), input), inputRow, filters);
 
   const suggestions = element('div', 'study-search-suggestions');
   for (const query of ['Coste marginal', 'Hominización', 'Perífrasis verbales', 'Revoluciones de 1848', 'Future perfect', 'Metáfora']) {
@@ -278,11 +281,11 @@
 
   function control(mobile) {
     const trigger = button('study-search-trigger' + (mobile ? ' study-search-trigger-mobile' : ''), '');
-    if (mobile) trigger.setAttribute('aria-label', 'Buscar en todos los apuntes');
+    if (mobile) trigger.setAttribute('aria-label', t('searchAll'));
     trigger.setAttribute('aria-haspopup', 'dialog');
     trigger.setAttribute('aria-controls', dialog.id);
     trigger.append(element('span', 'study-search-icon'));
-    if (!mobile) trigger.append(element('span', '', 'Buscar en apuntes'));
+    if (!mobile) trigger.append(element('span', '', t('searchNotes')));
     trigger.addEventListener('click', () => open(trigger));
     return trigger;
   }
@@ -326,6 +329,25 @@
     return (best ? '… ' : '') + row.text.slice(best, end).trim() + (end < row.text.length ? ' …' : '');
   }
 
+  function rankedRows(data, plan, selectedSubject, selectedTopic) {
+    return data.rows.filter(row => (!selectedSubject || row.subject.id === selectedSubject) &&
+      (!selectedTopic || row.topicId === selectedTopic))
+      .map(row => ({ row, score: rank(row, plan) })).filter(item => item.score > 0).sort((a,b) => b.score - a.score);
+  }
+
+  window.StudySearch = { excerpts: async query => {
+    const data = await loadIndex();
+    if (data.errors.length && !data.rows.length) throw new Error('notes');
+    const plan = queryPlan(query.slice(0, 220), data.vocabulary);
+    const matches = rankedRows(data, plan).filter(({ row }) => row.type !== 'section');
+    const seen = new Set();
+    return matches.filter(({ row }) => {
+      if (seen.has(row.topicId)) return false;
+      seen.add(row.topicId);
+      return true;
+    }).slice(0,3).map(({ row }) => ({ title:row.subject.name + ' · ' + row.title, url:row.url, text:excerpt(row,plan) }));
+  } };
+
   async function run() {
     clearTimeout(timer);
     const id = ++sequence;
@@ -333,24 +355,22 @@
     const selectedTopic = topic.value;
     const selectedSubject = subject.value;
     results.replaceChildren();
-    status.textContent = query.length >= 2 ? 'Buscando en los apuntes…' : '';
+    status.textContent = query.length >= 2 ? t('searching') : '';
     const data = await loadIndex();
     if (id !== sequence) return;
     const topics = data.topics.filter(item => !selectedSubject || item.subject.id === selectedSubject);
-    options(topic, [['', 'Todos los apartados'], ...topics.map(item => [
+    options(topic, [['', t('allTopics')], ...topics.map(item => [
       item.topicId, selectedSubject ? item.topic : item.subject.name + ' · ' + item.topic,
     ])]);
     topic.value = topics.some(item => item.topicId === selectedTopic) ? selectedTopic : '';
-    const warning = data.errors.length ? ' No se pudieron consultar: ' + data.errors.join(', ') + '. Puedes volver a intentarlo.' : '';
+    const warning = data.errors.length ? ' ' + t('sourceError') + ' ' + data.errors.join(', ') : '';
     if (query.length < 2) {
-      status.textContent = (query ? 'Escribe al menos dos caracteres.' : '') + warning;
+      status.textContent = (query ? t('twoChars') : '') + warning;
       return;
     }
 
     const plan = queryPlan(query, data.vocabulary);
-    const ranked = data.rows.filter(row => (!selectedSubject || row.subject.id === selectedSubject) &&
-      (!topic.value || row.topicId === topic.value))
-      .map(row => ({ row, score: rank(row, plan) })).filter(item => item.score > 0).sort((a, b) => b.score - a.score);
+    const ranked = rankedRows(data, plan, selectedSubject, topic.value);
     const perTopic = new Map();
     const shown = [];
     for (const { row } of ranked) {
@@ -360,8 +380,8 @@
       shown.push(row);
       if (shown.length === 12) break;
     }
-    status.textContent = (shown.length ? 'Resultados mostrados: ' + shown.length + '.' :
-      'No se encontraron coincidencias relevantes. Prueba con otros términos.') + warning;
+    status.textContent = (shown.length ? t('results') + ': ' + shown.length + '.' :
+      t('noMatches')) + warning;
 
     for (const row of shown) {
       const link = element('a', 'study-search-result');

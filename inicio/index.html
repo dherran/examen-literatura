@@ -9,41 +9,48 @@
   <link rel="stylesheet" href="/estudio/menu.css?v=fase1">
   <link rel="stylesheet" href="/estudio/buscador.css?v=fase1">
   <link rel="stylesheet" href="/estudio/inicio.css">
-  <script defer src="/estudio/asignaturas.js?v=fase1"></script>
+  <link rel="stylesheet" href="/estudio/interfaz.css?v=integral1">
+<script defer src="/estudio/interfaz.js?v=integral1"></script>
+<script defer src="/estudio/asignaturas.js?v=fase1"></script>
   <script defer src="/estudio/contenido.js?v=fase1"></script>
-  <script defer src="/estudio/menu.js?v=fase1"></script>
-  <script defer src="/estudio/buscador.js?v=fase1"></script>
+  <script defer src="/estudio/menu.js?v=integral1"></script>
+  <script defer src="/estudio/buscador.js?v=integral1"></script>
   <script defer src="/preguntas.js"></script>
   <script defer src="/economia/questions.js"></script>
-  <script defer src="/estudio/inicio.js"></script>
+  <script defer src="/estudio/inicio.js?v=integral1"></script>
+  <script type="module">
+    import { activities } from '/estudio/aula/actividades.mjs';
+    document.getElementById('aula-inventario').textContent = window.GabrielUI.t('aulaInventory') + ' · ' + activities.length;
+  </script>
 <link rel="icon" href="/estudio/icono.png" type="image/png">
 </head>
 <body>
   <main class="study-content study-portal" id="inicio">
     <header class="portal-hero">
-      <p class="portal-level">1.º de Bachillerato</p>
-      <h1>Centro de estudio Gabriel</h1>
-      <p>Consulta los apuntes, repasa las ideas clave y practica con exámenes de corrección inmediata.</p>
-      <form class="portal-search" id="study-home-search" role="search" aria-label="Buscar desde la portada" hidden>
-        <label for="study-home-query">Buscar en todas las asignaturas</label>
+      <p class="portal-level" data-i18n="year">1.º de Bachillerato</p>
+      <h1 data-i18n="brand">Centro de estudio Gabriel</h1>
+      <p data-i18n="homeLead">Consulta los apuntes, repasa las ideas clave y practica con exámenes de corrección inmediata.</p>
+      <form class="portal-search" id="study-home-search" role="search" aria-label="Buscar desde la portada" data-i18n-aria="fromHome" hidden>
+        <label for="study-home-query" data-i18n="homeSearch">Buscar en todas las asignaturas</label>
         <div>
-          <input id="study-home-query" type="search" name="query" placeholder="Ej.: metáfora" maxlength="220" required>
-          <button type="submit">Buscar</button>
+          <input id="study-home-query" type="search" name="query" placeholder="Ej.: metáfora" data-i18n-placeholder="homeExample" maxlength="220" required>
+          <button type="submit" data-i18n="search">Buscar</button>
         </div>
       </form>
     </header>
 
     <section class="portal-session" aria-labelledby="study-progress-heading">
       <div>
-        <h2 id="study-progress-heading">Tu progreso</h2>
+        <h2 id="study-progress-heading" data-i18n="progressTitle">Tu progreso</h2>
         <p id="study-overview" role="status"></p>
-        <p>Se muestran respuestas guardadas en este navegador. En Literatura se consulta la ronda actual.</p>
+        <p id="aula-inventario"></p>
+        <p data-i18n="legacyProgress">Se muestran respuestas guardadas en este navegador. En Literatura se consulta la ronda actual.</p>
       </div>
-      <a class="portal-button" id="study-resume" hidden>Continuar estudiando</a>
+      <a class="portal-button" id="study-resume" data-i18n="continueStudy" hidden>Continuar estudiando</a>
     </section>
 
     <section class="portal-subjects" aria-labelledby="study-subjects-heading">
-      <h2 id="study-subjects-heading">Asignaturas</h2>
+      <h2 id="study-subjects-heading" data-i18n="subjects">Asignaturas</h2>
       <div class="study-courses" id="study-subjects"></div>
       <noscript>
         <p>Activa JavaScript para consultar el buscador y el progreso.</p>
@@ -60,12 +67,12 @@
 
     <div class="portal-panels">
       <section aria-labelledby="study-review-heading">
-        <h2 id="study-review-heading">Qué conviene repasar</h2>
+        <h2 id="study-review-heading" data-i18n="focus">Qué conviene repasar</h2>
         <p id="study-review-empty">Las sugerencias aparecerán a partir de las respuestas guardadas.</p>
         <ul id="study-refuerzo"></ul>
       </section>
       <section aria-labelledby="study-latest-heading">
-        <h2 id="study-latest-heading">Últimos contenidos incorporados</h2>
+        <h2 id="study-latest-heading" data-i18n="latest">Últimos contenidos incorporados</h2>
         <ul>
           <li><a href="/filosofia/#humillaciones">Las cuatro humillaciones del ser humano</a></li>
           <li><a href="/filosofia/#transmutacion">Nietzsche y la transmutación de los valores</a></li>
@@ -74,10 +81,14 @@
       </section>
     </div>
 
-    <details class="portal-teacher">
-      <summary>Panel docente · previsto</summary>
-      <p>El panel facilitará el seguimiento individual y la revisión de resultados. La primera versión estudiará la importación voluntaria de resultados locales.</p>
-    </details>
+    <nav class="portal-teacher study-actions" aria-label="Aula" data-i18n-aria="aula">
+      <a class="portal-button" href="/aula/" data-i18n="aula">Aula</a>
+      <a class="portal-button" href="/aula/?vista=dashboard" data-i18n="dashboard">Mi progreso</a>
+      <a class="portal-button" href="/aula/?vista=teacher" data-i18n="teacher">Panel docente</a>
+      <a class="portal-button" href="/aula/?vista=research" data-i18n="research">Investigación</a>
+      <a class="portal-button" href="/aula/?vista=resources" data-i18n="resources">Recursos</a>
+      <a class="portal-button" href="/aula/?vista=settings" data-i18n="settings">Configuración</a>
+    </nav>
   </main>
 </body>
 </html>

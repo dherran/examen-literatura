@@ -8,7 +8,7 @@ const economyKey = 'economia-global-70-v1';
 const literatureKey = 'lit-bachillerato-v2';
 const topicsKey = subject => 'study-topics-v1:' + subject;
 const paths = ['/inicio/', '/', '/apuntes.html', '/economia/', '/economia/apuntes.html', '/ingles/', '/historia/',
-  '/filosofia/', '/lengua/', '/literatura_github_netlify/', '/literatura_github_netlify/apuntes.html', '/economia_github_netlify_150/economia/'];
+  '/filosofia/', '/lengua/', '/aula/', '/literatura_github_netlify/', '/literatura_github_netlify/apuntes.html', '/economia_github_netlify_150/economia/'];
 let browser;
 
 before(async () => {
@@ -58,7 +58,7 @@ async function search(page, query) {
   return page.locator('.study-search-results a');
 }
 
-test('Las 12 páginas tienen navegación, lupa y se ajustan a 320 px', async () => {
+test('Las páginas del centro tienen navegación, lupa y se ajustan a 320 px', async () => {
   await inBrowser(async page => {
     for (const path of paths) {
       await go(page, path);
