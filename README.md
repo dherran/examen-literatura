@@ -43,7 +43,7 @@ El centro permite consultar apuntes, practicar conceptos y procedimientos, recib
 
 Está orientado inicialmente a **1.º de Bachillerato**, pero su arquitectura permite incorporar otras asignaturas, unidades didácticas y niveles educativos.
 
-> La tecnología no sustituye al docente: complementa su labor, facilita el acompañamiento y ofrece al estudiante nuevas oportunidades para aprender a su ritmo.
+El proyecto continúa la línea del TFG de Diego, «Capacitando a los docentes con Inteligencia Artificial: Estrategias para la enseñanza del futuro», realizado en la Universidad de Salamanca. El centro es un proyecto personal. La Universidad de Salamanca no lo avala ni lo ha evaluado oficialmente.
 
 ## 2. Enfoque pedagógico
 
@@ -79,7 +79,7 @@ La individualización se realiza mediante la selección de contenidos y el acomp
 
 *Inventario de referencia: 10 de diciembre de 2026. El banco de preguntas y las asignaturas se ampliarán conforme avance el proyecto.*
 
-La [portada general](https://examen-literatura.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral permite acceder a sus secciones y, en Inglés, Historia, Filosofía y Lengua, desplegar carpetas y subtemas.
+La [portada general](https://examen-literatura.netlify.app/inicio/) reúne las asignaturas disponibles. El menú lateral ofrece apuntes, ideas clave, exámenes y apartados de las seis asignaturas. La raíz conserva el examen histórico de Literatura e incluye un acceso directo a la portada.
 
 <details>
 <summary><strong>📚 Literatura Universal</strong></summary>
@@ -203,9 +203,9 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 
 | Función | Disponibilidad actual |
 | --- | --- |
-| Portada común y navegación lateral | Seis asignaturas; adaptable a móvil. |
-| Buscador global de apuntes | Disponible en inicio y todas las asignaturas; palabras clave o dudas, filtro por asignatura, fragmentos y enlaces al apartado exacto. |
-| Apuntes digitales | Todas las asignaturas. |
+| Portada común y navegación lateral | Seis asignaturas, buscador visible, recuentos automáticos, visita anterior, progreso local y sugerencias de repaso. |
+| Buscador global de apuntes | Disponible en inicio y todas las asignaturas; palabras clave o dudas, filtros por asignatura y tema, tolerancia a erratas, fragmentos y enlaces al apartado exacto. |
+| Apuntes digitales e ideas clave con checklist | Todas las asignaturas. |
 | Test con corrección inmediata y explicación | Todas las asignaturas. |
 | Filtros temáticos y repaso de errores | Todas las asignaturas, con interfaces específicas. |
 | Ejercicios escritos con soluciones orientativas | Literatura e Historia. |
@@ -213,7 +213,7 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 | Ejercicios integrados junto a los apuntes | Inglés, Historia, Filosofía y Lengua. |
 | Puntuación y seguimiento local del progreso | Todas las asignaturas. |
 | Importación y exportación de resultados | Economía. |
-| Carpetas temáticas anidadas | Inglés, Historia, Filosofía y Lengua. |
+| Navegación por apartados | Todas las asignaturas. |
 
 En Inglés, Historia, Filosofía y Lengua las actividades de cada tema forman parte del mismo banco que el repaso global: no se cuentan dos veces. El test permite cambiar una respuesta y muestra el estado más reciente; no es un examen vigilado.
 
@@ -221,9 +221,9 @@ En Economía el modo de repaso conserva la puntuación del examen original. Lite
 
 ### Búsqueda rápida de dudas
 
-La lupa del menú (también visible en la barra superior móvil) abre un buscador de los apuntes de todas las asignaturas. Admite palabras clave o preguntas en lenguaje natural, ignora tildes y mayúsculas, incorpora algunas equivalencias terminológicas y permite filtrar por asignatura. Muestra fragmentos de los materiales reales y abre el apartado correspondiente, desplegándolo y resaltando el fragmento encontrado. También se abre con Ctrl/Cmd + K.
+La lupa del menú (también visible en la barra superior móvil) abre un buscador de los apuntes de todas las asignaturas. Admite palabras clave o preguntas en lenguaje natural, ignora tildes y mayúsculas, incorpora algunas equivalencias y abreviaturas, admite una errata de edición o transposición y permite filtrar por asignatura y tema. Muestra fragmentos de los materiales reales y abre el apartado correspondiente, desplegándolo y resaltando el fragmento encontrado. También se abre con Ctrl/Cmd + K.
 
-La búsqueda es léxica, no un chatbot de IA: no inventa explicaciones ni garantiza resolver cualquier pregunta. Si no encuentra una coincidencia relevante, invita a reformularla. Consulta las páginas de apuntes del catálogo al abrirse, sin backend ni API de IA; las nuevas asignaturas siguen el mismo formato de apuntes para ser detectadas automáticamente. No consulta ni modifica las respuestas del alumnado.
+La búsqueda léxica devuelve fragmentos de los apuntes. Si la consulta no tiene coincidencias relevantes, invita a reformularla. Se ejecuta en el navegador, sin API de IA y con los documentos del catálogo. Las páginas de las distribuciones históricas disponen de la lupa cuando están servidas dentro del sitio.
 
 ## 5. Propuesta de utilización docente
 
@@ -271,6 +271,9 @@ examen-literatura/
 │   └── index.html             # Portada general
 ├── estudio/
 │   ├── asignaturas.js         # Catálogo y navegación por temas
+│   ├── contenido.js           # Fuentes de apuntes y apertura de apartados
+│   ├── inicio.js              # Inventario y resumen local de portada
+│   ├── ideas.js               # Checklist local de ideas clave
 │   ├── menu.js                # Menú lateral compartido
 │   ├── menu.css               # Estilos de navegación
 │   ├── buscador.js            # Búsqueda de fragmentos en los apuntes
@@ -298,6 +301,9 @@ examen-literatura/
 ├── apuntes.html               # Apuntes de Literatura
 ├── apuntes.pdf                # PDF de Literatura
 ├── netlify.toml               # Configuración de despliegue
+├── docs/                      # Auditoría y roadmap
+├── tests/fase1.cjs             # Regresiones en Chromium con Playwright
+├── AGENTS.md                  # Instrucciones permanentes
 └── README.md                  # Presentación y guía de mantenimiento
 ```
 
@@ -322,46 +328,29 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 | Actualizar Filosofía | `filosofia/index.html` |
 | Actualizar Lengua | `lengua/index.html` |
 | Mejorar la práctica de Inglés, Historia, Filosofía y Lengua | `estudio/temas.js`, `estudio/temas.css` |
-| Actualizar presentación, inventario y roadmap | `README.md` |
+| Actualizar presentación, inventario y roadmap | `README.md`, `CHANGELOG.md` y `docs/roadmap.md` |
 
 ### Añadir una nueva asignatura
 
-1. Crear una carpeta con un nombre estable, sin espacios (por ejemplo, `psicologia/`).
-2. Crear su `index.html` y organizar los apuntes por temas.
-3. Incorporar, dentro de `<head>`, los recursos compartidos:
-
-```html
-<link rel="stylesheet" href="/estudio/contenido.css">
-<link rel="stylesheet" href="/estudio/menu.css">
-<script defer src="/estudio/asignaturas.js"></script>
-<script defer src="/estudio/menu.js"></script>
-```
-
-4. Añadir un objeto al array `subjects` de `estudio/asignaturas.js`. Ejemplo para una asignatura futura (no está publicada todavía):
+1. Crea una carpeta con un nombre de ruta estable. Usa `ingles/index.html` como plantilla para combinar apuntes y ejercicios en una página.
+2. Carga los estilos `contenido.css`, `menu.css`, `buscador.css` y, según los elementos utilizados, `temas.css` e `ideas.css`. Carga con `defer` y en orden `asignaturas.js`, `contenido.js`, `menu.js`, `buscador.js` y los scripts que necesite el contenido.
+3. Añade la asignatura al catálogo. Ejemplo de configuración para una futura incorporación:
 
 ```js
 {
   id: 'psicologia',
   name: 'Psicología',
-  icon: 'P',
   description: 'Apuntes y actividades por temas.',
-  links: [
-    { label: 'Temas y apuntes', href: '/psicologia/' },
-    { label: 'Test global', href: '/psicologia/#repaso' }
-  ],
-  groups: [
-    {
-      label: 'Tema 1',
-      links: [
-        { label: 'Introducción', href: '/psicologia/#introduccion' }
-      ]
-    }
-  ]
+  notes: '/psicologia/',
+  exam: '/psicologia/#repaso',
+  keys: '/psicologia/#ideas-clave',
+  bank: 'topics',
 }
 ```
 
-5. Crear los apartados e identificadores correspondientes a cada enlace. Para reutilizar el motor de ejercicios, tomar como plantilla Inglés, Historia, Filosofía o Lengua, incluyendo `temas.js`, `temas.css`, los elementos de la interfaz y el bloque JSON de preguntas.
-6. Actualizar el README y comprobar los enlaces antes de publicar.
+4. Incluye los apartados en `main` como `.topic-unit[id]`, `.study-note[id]` o `.lesson[id]`. Estas son las fuentes de búsqueda y recuento. Marca un resumen adicional con `data-study-supplement` para que siga siendo consultable sin aumentar el recuento de apartados. Conserva los IDs de fragmento que ya tengan enlaces.
+5. Con el motor temático, utiliza el JSON `topic-data` en esa misma página y la estructura de `ingles/index.html`. La portada calculará el tamaño del banco. El menú deriva los apartados de sus encabezados y crea carpetas a partir de `.topic-group` y su `summary`.
+6. Verifica los enlaces, la corrección y el guardado. Actualiza el inventario de referencia en el README y registra la actualización en el historial.
 
 ### Incorporar apuntes nuevos o ampliaciones
 
@@ -369,7 +358,7 @@ La gestión de contenidos está centralizada en el responsable del proyecto. El 
 - Si amplían un tema existente, integrarlos en él, sin crear carpetas duplicadas.
 - Mantener la terminología del material original y señalar las ampliaciones o aclaraciones.
 - Incorporar ejemplos, esquemas, ejercicios y soluciones cuando sea pertinente.
-- Revisar la exactitud de los contenidos antes de utilizarlos con el alumnado.
+- Revisar la exactitud de los contenidos antes de utilizarlos con el alumnado. Añadir ideas clave y criterios de corrección cuando corresponda. Si el material es un añadido reciente, actualiza sus enlaces en la portada.
 
 ### Ampliar el banco de preguntas
 
@@ -446,7 +435,7 @@ El identificador debe ser único y estable; `topic` debe coincidir con el tema y
 El proyecto ya está conectado a Netlify. No es necesario crear otro proyecto por cada asignatura.
 
 ```text
-Edición de contenidos → Commit en GitHub → Despliegue en Netlify → Web actualizada
+Edición y pruebas → Pull request a main → Aprobación de Diego → Integración autorizada → Netlify
 ```
 
 Configuración de referencia:
@@ -461,7 +450,22 @@ Configuración de referencia:
 | Variables de entorno | No necesarias |
 | URL general | https://examen-literatura.netlify.app/inicio/ |
 
-El archivo `netlify.toml` especifica el directorio de publicación. Para una prueba local, desde la raíz se puede utilizar `python -m http.server 8000` y abrir `http://localhost:8000/inicio/` (requiere Python; no forma parte del despliegue de Netlify).
+El archivo `netlify.toml` especifica el directorio de publicación. Sirve la raíz por HTTP para revisar los cambios. La suite usa Node.js y Playwright solo durante las pruebas.
+
+```sh
+python3 -m http.server 3000
+```
+
+Abre `http://127.0.0.1:3000/inicio/`. En otra terminal, desde la raíz y con Playwright instalado en un prefijo temporal:
+
+```sh
+qa_dir=$(mktemp -d)
+npm install --prefix "$qa_dir" --no-save playwright
+"$qa_dir/node_modules/.bin/playwright" install chromium
+NODE_PATH="$qa_dir/node_modules" node --test tests/fase1.cjs
+```
+
+Si ya tienes Chromium, pasa su ruta como `STUDY_CHROMIUM` y usa el Playwright instalado. `STUDY_TEST_URL` permite usar otro servidor estático de pruebas. La suite crea contextos aislados y comprueba la conservación del progreso al cancelar una recuperación o usar dos pestañas de Economía en el mismo origen. Los avisos de cambio de progreso indican cuándo recargar una pestaña histórica.
 
 ### Lista de comprobación para cada actualización
 
@@ -472,7 +476,7 @@ El archivo `netlify.toml` especifica el directorio de publicación. Para una pru
 - [ ] Navegación y búsqueda de apuntes revisadas en ordenador y móvil.
 - [ ] Inventario y documentación actualizados.
 - [ ] Commit con un mensaje descriptivo.
-- [ ] Último despliegue de Netlify marcado como Published.
+- [ ] Revisión de Diego antes de integrar en `main`. Si se autorizó publicar, verificar el estado del despliegue.
 
 Si la web no refleja los cambios, revisar la rama vinculada, el estado del despliegue y recargar la página. Si aparece un 404, comprobar que el archivo existe dentro del directorio publicado y que la ruta del enlace coincide.
 
@@ -482,7 +486,7 @@ Agrupar cambios relacionados en un solo commit cuando sea posible, para evitar d
 
 - El repositorio y la web son públicos: no introducir nombres, calificaciones identificables, datos de contacto ni información personal del alumnado en el código o en los materiales publicados.
 - No hay cuentas de estudiante ni un panel centralizado de seguimiento docente. El almacenamiento del progreso es local, por navegador y dominio; no se sincroniza automáticamente entre dispositivos.
-- Economía incluye un estado inicial de práctica precargado y permite comenzar desde cero. Para una nueva sesión de evaluación, utilizar el reinicio del examen.
+- Economía comienza vacía en perfiles nuevos del centro. Conserva la carga voluntaria de 27 respuestas de ejemplo y la recuperación de 71 respuestas reconstruidas. La recuperación voluntaria de Filosofía conserva las demás respuestas y señala los resultados comunicados que añadió. Los registros locales antiguos pueden carecer de marca de procedencia.
 - Las actividades escritas de Literatura e Historia ofrecen respuestas orientativas, no una calificación automática de la expresión escrita.
 - Los bancos de preguntas y sus soluciones son accesibles desde el código de la web. Los tests se destinan al estudio y la evaluación formativa, no a exámenes oficiales con garantías de seguridad.
 - Los materiales deben revisarse antes de su uso didáctico; las preguntas generadas o ampliadas con asistencia de IA pueden requerir corrección.
@@ -492,7 +496,7 @@ No se atribuye al proyecto una mejora demostrada del rendimiento académico: su 
 
 ## 10. Líneas de desarrollo futuro
 
-El proyecto está abierto a cambios conforme se identifiquen nuevas necesidades educativas.
+Consulta el [roadmap por fases](docs/roadmap.md), la [auditoría técnica y funcional](docs/auditoria-fase-1.md) y el [historial de cambios](CHANGELOG.md).
 
 | Línea | Situación |
 | --- | --- |

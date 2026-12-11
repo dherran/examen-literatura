@@ -1,0 +1,11 @@
+.study-key-points{margin:1rem 0;padding:.65rem .85rem;border:1px solid #c5d6e8;border-radius:.5rem;background:#edf5fc;color:#17243a}
+.study-key-points summary{cursor:pointer;font-weight:700}
+.study-key-points p{margin:.5rem 0 .1rem}
+.study-ideas{padding:1.3rem;margin:1.2rem 0;background:#f4f8ff;color:#17243a;border:1px solid #c5d6e8;border-radius:.75rem}
+.study-concepts{padding:0!important;list-style:none}
+.study-concepts li{padding:.35rem 0}
+.study-concepts label{display:inline-flex;align-items:flex-start;gap:.45rem}
+.study-concepts input{margin:.34rem 0 0;width:1.15rem;height:1.15rem;flex:none;accent-color:#2456b8}
+.study-concepts a{display:inline-block;margin-left:.4rem;font-size:.88em}
+.study-concepts :focus-visible,.study-key-points summary:focus-visible{outline:2px solid #2456b8;outline-offset:3px}
+.study-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
