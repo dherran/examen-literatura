@@ -4,19 +4,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f7fb">
 <title>Economía · Examen global</title>
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="/estudio/menu.css">
-<script src="/estudio/asignaturas.js?v=buscador1" defer></script>
-<script src="/estudio/menu.js?v=buscador1" defer></script>
+<link rel="stylesheet" href="/estudio/menu.css?v=fase1">
+<script src="/estudio/asignaturas.js?v=fase1" defer></script>
+<script defer src="/estudio/contenido.js?v=fase1"></script>
+<script defer src="/estudio/menu.js?v=fase1"></script>
+<script defer src="/estudio/buscador.js?v=fase1"></script>
+<link rel="stylesheet" href="/estudio/buscador.css?v=fase1">
+<link rel="icon" href="/estudio/icono.png" type="image/png">
 </head>
 <body>
-<header><div class="wrap headrow"><div><div class="eyebrow">Economía / Preparación de examen</div><h1>Examen global</h1><p><span id="bankSize">Banco de preguntas</span> · Corrección inmediata</p></div><div class="saved" id="saved" role="status">Progreso guardado en este navegador</div></div></header>
+<header><div class="wrap headrow"><div><div class="eyebrow">Economía / Preparación de examen</div><h1>Examen global</h1><p><span id="bankSize">Banco de preguntas</span> · Corrección inmediata</p></div><div class="saved" id="saved" role="status">Guardado local en este navegador</div></div></header>
 <main class="wrap">
 <div class="panel" style="padding:10px 16px;margin-bottom:12px;display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem"><a href="/inicio/">← Inicio</a><a href="apuntes.html">Consultar apuntes de Economía</a></div>
 <section class="panel" id="recuperar-71" hidden><h2>Recuperar progreso perdido</h2><p>Reconstrucción aproximada: preguntas 1–71 contestadas (64 aciertos y 7 fallos seleccionados al azar). No son las respuestas originales. Continuarás en la pregunta 72.</p><p>Si ya has avanzado más, exporta primero tu progreso. Esta acción sustituye únicamente el progreso de Economía en este navegador.</p><button class="primary" type="button" id="recover71">Restaurar las 71 respuestas y continuar</button></section>
 <section class="panel stats" aria-label="Resultados del examen" id="stats"></section>
 <p class="banknote" id="recoveryNotice" hidden>Progreso reconstruido: las respuestas 1–71 se estimaron a partir del total de aciertos y fallos; no representan los resultados originales por pregunta.</p>
+<p class="banknote" id="exampleNotice" hidden>Las primeras 27 respuestas son de ejemplo.</p>
 <div class="layout">
-<aside class="panel sidebar" aria-label="Navegación del examen"><h2>Tu examen</h2><div class="modes" id="modes"></div><div class="blockfilter"><label for="block">Filtrar por tema</label><select id="block"></select></div><div id="map" class="map" aria-label="Preguntas"></div><div class="legend"><span><b class="good">✓</b> Correcta</span><span><b class="bad">×</b> Incorrecta</span><span>○ Pendiente</span></div><div class="sidefoot"><button class="neutral smallbtn" id="reviewAll">Repasar las contestadas</button><button class="neutral smallbtn" id="reviewWrong">Repasar los errores</button><button class="neutral smallbtn" id="reset">Empezar desde cero</button><button class="neutral smallbtn" id="restore">Restaurar las 27 respuestas iniciales</button><button class="neutral smallbtn" id="exportProgress">Exportar progreso</button><button class="neutral smallbtn" id="importProgress">Importar progreso</button><input id="importFile" type="file" accept="application/json,.json"><p class="banknote">Guarda una copia si cambias de navegador o de dominio.</p></div></aside>
+<aside class="panel sidebar" aria-label="Navegación del examen"><h2>Tu examen</h2><div class="modes" id="modes"></div><div class="blockfilter"><label for="block">Filtrar por tema</label><select id="block"></select></div><div id="map" class="map" aria-label="Preguntas"></div><div class="legend"><span><b class="good">✓</b> Correcta</span><span><b class="bad">×</b> Incorrecta</span><span>○ Pendiente</span></div><div class="sidefoot"><button class="neutral smallbtn" id="reviewAll">Repasar las contestadas</button><button class="neutral smallbtn" id="reviewWrong">Repasar los errores</button><button class="neutral smallbtn" id="reset">Empezar desde cero</button><button class="neutral smallbtn" id="restore">Cargar 27 respuestas de ejemplo</button><button class="neutral smallbtn" id="exportProgress">Exportar progreso</button><button class="neutral smallbtn" id="importProgress">Importar progreso</button><input id="importFile" type="file" accept="application/json,.json"><p class="banknote">Guarda una copia si cambias de navegador o de dominio.</p></div></aside>
 <section class="panel question" id="question" aria-label="Pregunta actual"></section>
 </div>
 <details class="panel summary" id="summary"><summary>Resultados por bloques</summary><div id="results"></div></details>
@@ -24,5 +29,5 @@
 <noscript>Activa JavaScript para utilizar el examen interactivo.</noscript>
 </main>
 <script src="questions.js" defer></script>
-<script src="app.js?v=recuperacion71" defer></script>
+<script src="app.js?v=fase1-revision" defer></script>
 </body></html>

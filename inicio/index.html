@@ -1,1 +1,83 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inicio · Centro de estudio</title><link rel="stylesheet" href="/estudio/contenido.css"><link rel="stylesheet" href="/estudio/menu.css"><script defer src="/estudio/asignaturas.js?v=buscador1"></script><script defer src="/estudio/menu.js?v=buscador1"></script></head><body><main class="study-content"><section class="study-hero"><div class="study-kicker">1.º de Bachillerato</div><h1>Tu centro de estudio</h1><p class="study-lead">Apuntes, ejercicios y exámenes interactivos en un único espacio. Elige una asignatura o utiliza el menú lateral para navegar.</p></section><h2>Asignaturas</h2><section class="study-courses" id="study-subjects" aria-label="Asignaturas disponibles"></section><noscript><p><a href="/">Literatura</a> · <a href="/economia/apuntes.html">Apuntes de Economía</a> · <a href="/economia/">Examen de Economía</a></p></noscript><p class="study-source">El catálogo está preparado para incorporar nuevas asignaturas. El progreso de los exámenes se conserva según el funcionamiento de cada uno.</p></main></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Apuntes, ideas clave y exámenes de 1.º de Bachillerato.">
+  <title>Centro de estudio Gabriel</title>
+  <link rel="stylesheet" href="/estudio/contenido.css?v=fase1">
+  <link rel="stylesheet" href="/estudio/menu.css?v=fase1">
+  <link rel="stylesheet" href="/estudio/buscador.css?v=fase1">
+  <link rel="stylesheet" href="/estudio/inicio.css">
+  <script defer src="/estudio/asignaturas.js?v=fase1"></script>
+  <script defer src="/estudio/contenido.js?v=fase1"></script>
+  <script defer src="/estudio/menu.js?v=fase1"></script>
+  <script defer src="/estudio/buscador.js?v=fase1"></script>
+  <script defer src="/preguntas.js"></script>
+  <script defer src="/economia/questions.js"></script>
+  <script defer src="/estudio/inicio.js"></script>
+<link rel="icon" href="/estudio/icono.png" type="image/png">
+</head>
+<body>
+  <main class="study-content study-portal" id="inicio">
+    <header class="portal-hero">
+      <p class="portal-level">1.º de Bachillerato</p>
+      <h1>Centro de estudio Gabriel</h1>
+      <p>Consulta los apuntes, repasa las ideas clave y practica con exámenes de corrección inmediata.</p>
+      <form class="portal-search" id="study-home-search" role="search" aria-label="Buscar desde la portada" hidden>
+        <label for="study-home-query">Buscar en todas las asignaturas</label>
+        <div>
+          <input id="study-home-query" type="search" name="query" placeholder="Ej.: metáfora" maxlength="220" required>
+          <button type="submit">Buscar</button>
+        </div>
+      </form>
+    </header>
+
+    <section class="portal-session" aria-labelledby="study-progress-heading">
+      <div>
+        <h2 id="study-progress-heading">Tu progreso</h2>
+        <p id="study-overview" role="status"></p>
+        <p>Se muestran respuestas guardadas en este navegador. En Literatura se consulta la ronda actual.</p>
+      </div>
+      <a class="portal-button" id="study-resume" hidden>Continuar estudiando</a>
+    </section>
+
+    <section class="portal-subjects" aria-labelledby="study-subjects-heading">
+      <h2 id="study-subjects-heading">Asignaturas</h2>
+      <div class="study-courses" id="study-subjects"></div>
+      <noscript>
+        <p>Activa JavaScript para consultar el buscador y el progreso.</p>
+        <ul>
+          <li><a href="/apuntes.html">Literatura Universal</a></li>
+          <li><a href="/economia/apuntes.html">Economía</a></li>
+          <li><a href="/ingles/">Inglés</a></li>
+          <li><a href="/historia/">Historia</a></li>
+          <li><a href="/filosofia/">Filosofía</a></li>
+          <li><a href="/lengua/">Lengua Castellana</a></li>
+        </ul>
+      </noscript>
+    </section>
+
+    <div class="portal-panels">
+      <section aria-labelledby="study-review-heading">
+        <h2 id="study-review-heading">Qué conviene repasar</h2>
+        <p id="study-review-empty">Las sugerencias aparecerán a partir de las respuestas guardadas.</p>
+        <ul id="study-refuerzo"></ul>
+      </section>
+      <section aria-labelledby="study-latest-heading">
+        <h2 id="study-latest-heading">Últimos contenidos incorporados</h2>
+        <ul>
+          <li><a href="/filosofia/#humillaciones">Las cuatro humillaciones del ser humano</a></li>
+          <li><a href="/filosofia/#transmutacion">Nietzsche y la transmutación de los valores</a></li>
+          <li><a href="/lengua/#caracteristicas">Perífrasis verbales</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <details class="portal-teacher">
+      <summary>Panel docente · previsto</summary>
+      <p>El panel facilitará el seguimiento individual y la revisión de resultados. La primera versión estudiará la importación voluntaria de resultados locales.</p>
+    </details>
+  </main>
+</body>
+</html>

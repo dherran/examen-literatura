@@ -36,7 +36,7 @@ En GitHub, abre `economia/questions.js` y pulsa el lápiz de edición. Al final 
 
 ## Progreso y repaso
 
-- Se incorporan las 27 respuestas originales: 25 aciertos y 2 fallos. La nota de las contestadas es 9,26/10; la nota global inicial sobre 150 es 1,67/10.
+- Los perfiles nuevos del centro comienzan con el banco sin contestar. El botón «Cargar 27 respuestas de ejemplo» sigue disponible con confirmación. La copia de recuperación de 71 también requiere confirmación y sus respuestas concretas son reconstruidas.
 - Las respuestas se conservan en el almacenamiento local del navegador, por dominio. Si el dominio es el mismo que en la versión anterior, se intenta cargar el progreso anterior automáticamente. No hay sincronización en la nube.
 - Exporta el progreso en JSON antes de cambiar de dominio/dispositivo o borrar datos del navegador; importa el archivo desde la nueva web. La importación sustituye el progreso local previa confirmación.
 - El modo repaso permite repetir las contestadas o los errores, tantas veces como quieras, sin cambiar la nota del examen. No mezcla preguntas automáticamente en el examen principal.

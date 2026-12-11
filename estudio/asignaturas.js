@@ -1,12 +1,60 @@
-// Añade aquí nuevas asignaturas. Las rutas son relativas al dominio.
+// Catálogo de rutas activas. Los recuentos se leen de los apuntes y los bancos.
 window.STUDY_CONFIG = {
-  home: '/inicio/',
+  home: "/inicio/",
   subjects: [
-    {id:'literatura', name:'Literatura', icon:'L', description:'Apuntes, examen interactivo, ejercicios de desarrollo y comentarios de texto.', links:[{label:'Apuntes',href:'/apuntes.html'},{label:'Examen interactivo',href:'/'}]},
-    {id:'economia', name:'Economía', icon:'E', description:'Producción, mercado, FPP y ejercicios de 1.º de Bachillerato.', links:[{label:'Apuntes',href:'/economia/apuntes.html'},{label:'Examen interactivo',href:'/economia/'}]},
-    {"id":"ingles","name":"Inglés","icon":"I","description":"Gramática: formas de futuro y ejercicios.","links":[{"label":"Temas y apuntes","href":"/ingles/"},{"label":"Test global","href":"/ingles/#repaso"}],"groups":[{"label":"Gramática · Future forms","links":[{"label":"Be going to","href":"/ingles/#going-to"},{"label":"Will · Future Simple","href":"/ingles/#will"},{"label":"Will and Shall","href":"/ingles/#shall"},{"label":"Present Continuous con valor de futuro","href":"/ingles/#present-continuous"},{"label":"Future Continuous","href":"/ingles/#future-continuous"},{"label":"Future Perfect · ampliación","href":"/ingles/#future-perfect"}]}]},
-    {"id":"historia","name":"Historia","icon":"H","description":"Temas 3 y 4, revoluciones liberales y cronología.","links":[{"label":"Temas y apuntes","href":"/historia/"},{"label":"Test global","href":"/historia/#repaso"}],"groups":[{"label":"Tema 3 · Liberalismo, capitalismo y nacionalismo","links":[{"label":"Liberalismo económico y capitalismo","href":"/historia/#liberalismo"},{"label":"Europa napoleónica (1804–1815)","href":"/historia/#napoleon"},{"label":"Restauración y Congreso de Viena (1814–1815)","href":"/historia/#restauracion"},{"label":"Revoluciones liberales · 1820","href":"/historia/#revoluciones-1820"},{"label":"Revoluciones liberales · 1830","href":"/historia/#revoluciones-1830"},{"label":"Revoluciones liberales · 1848","href":"/historia/#revoluciones-1848"},{"label":"Liberalismo moderado y radical","href":"/historia/#balance"},{"label":"Movimientos nacionalistas","href":"/historia/#nacionalismo"},{"label":"Unificación italiana (1859–1870)","href":"/historia/#italia"},{"label":"Unificación alemana (1862–1871)","href":"/historia/#alemania"}]},{"label":"Tema 4 · Sociedad de clases","links":[{"label":"Tema 4 · Sociedad de clases","href":"/historia/#sociedad"}]},{"label":"Repaso y examen","links":[{"label":"Esquema, cronología y desarrollo","href":"/historia/#cronologia"}]}]},
-    {"id":"filosofia","name":"Filosofía","icon":"F","description":"Filosofía contemporánea, naturaleza, cultura y reflexión sobre el ser humano.","links":[{"label":"Temas y apuntes","href":"/filosofia/"},{"label":"Examen global","href":"/filosofia/#repaso"}],"groups":[{"label":"Filosofía: sentido e historia","links":[{"label":"La filosofía contemporánea","href":"/filosofia/#contemporanea"},{"label":"Sentido y necesidad de la filosofía","href":"/filosofia/#sentido"},{"label":"Vigencia de la actitud filosófica","href":"/filosofia/#actitud"}]},{"label":"Tema 6 · Naturaleza y cultura en el ser humano","links":[{"label":"División de la antropología","href":"/filosofia/#antropologia"},{"label":"Explicaciones preevolucionistas","href":"/filosofia/#preevolucionismo"},{"label":"Explicaciones evolucionistas","href":"/filosofia/#evolucionismo"},{"label":"La evolución del ser humano","href":"/filosofia/#evolucion-humana"},{"label":"El proceso de hominización","href":"/filosofia/#hominizacion"},{"label":"La cultura como factor humanizador","href":"/filosofia/#humanizacion"},{"label":"Posturas ante la diversidad cultural","href":"/filosofia/#diversidad"},{"label":"Hacia la convergencia cultural: la globalización","href":"/filosofia/#globalizacion"},{"label":"Innatismo versus ambientalismo","href":"/filosofia/#innatismo"}]},{"label":"Tema 7 · La reflexión filosófica sobre el ser humano y el sentido de la existencia","links":[{"label":"La diosa Razón","href":"/filosofia/#diosa-razon"},{"label":"Algunas humillaciones del ser humano · importante","href":"/filosofia/#humillaciones"},{"label":"Nietzsche · Transmutación de los valores","href":"/filosofia/#transmutacion"}]}]},
-    {"id":"lengua","name":"Lengua","icon":"LC","description":"Gramática: perífrasis verbales, técnicas de identificación y ejercicios.","links":[{"label":"Temas y apuntes","href":"/lengua/"},{"label":"Examen global","href":"/lengua/#repaso"}],"groups":[{"label":"Gramática · Perífrasis verbales","links":[{"label":"Características y estructura","href":"/lengua/#caracteristicas"},{"label":"Clasificación: modales y tempoaspectuales","href":"/lengua/#tipos"},{"label":"Técnicas para reconocerlas","href":"/lengua/#tecnicas"},{"label":"¿Hay perífrasis? Frases contrastadas","href":"/lengua/#contrastes"},{"label":"Casos dudosos y errores habituales","href":"/lengua/#dudosos"},{"label":"Ideas clave y estrategia de examen","href":"/lengua/#ideas-clave"}]}]}
-  ]
+    {
+      id: "literatura",
+      name: "Literatura Universal",
+      description: "Recursos literarios, autores y obras, comentarios de texto y actividades escritas.",
+      notes: "/apuntes.html",
+      exam: "/",
+      keys: "/apuntes.html#ideas-clave",
+      bank: "literatura",
+    },
+    {
+      id: "economia",
+      name: "Economía",
+      description: "Producción, costes, mercado y frontera de posibilidades de producción.",
+      notes: "/economia/apuntes.html",
+      exam: "/economia/",
+      keys: "/economia/apuntes.html#ideas-clave",
+      bank: "economia",
+    },
+    {
+      id: "ingles",
+      name: "Inglés",
+      description: "Gramática: formas de futuro y ejercicios.",
+      notes: "/ingles/",
+      exam: "/ingles/#repaso",
+      keys: "/ingles/#ideas-clave",
+      bank: "topics",
+    },
+    {
+      id: "historia",
+      name: "Historia",
+      description: "Temas 3 y 4, revoluciones liberales y cronología.",
+      notes: "/historia/",
+      exam: "/historia/#repaso",
+      keys: "/historia/#ideas-clave",
+      bank: "topics",
+    },
+    {
+      id: "filosofia",
+      name: "Filosofía",
+      description: "Filosofía contemporánea, naturaleza, cultura y reflexión sobre el ser humano.",
+      notes: "/filosofia/",
+      exam: "/filosofia/#repaso",
+      keys: "/filosofia/#ideas-clave",
+      bank: "topics",
+    },
+    {
+      id: "lengua",
+      name: "Lengua Castellana",
+      description: "Gramática: perífrasis verbales, técnicas de identificación y ejercicios.",
+      notes: "/lengua/",
+      exam: "/lengua/#repaso",
+      keys: "/lengua/#ideas-clave",
+      bank: "topics",
+    },
+  ],
 };

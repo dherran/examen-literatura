@@ -1,4 +1,110 @@
-(()=>{'use strict';const config=window.STUDY_CONFIG;if(!config)return;const path=location.pathname.replace(/index\.html$/,'');const norm=s=>new URL(s,location.origin).pathname.replace(/index\.html$/,'');const match=s=>norm(s)===path&&(!new URL(s,location.origin).hash||new URL(s,location.origin).hash===location.hash);const el=(tag,cls,txt)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(txt)a.textContent=txt;return a};const link=(text,href,cls)=>{const a=el('a',cls,text);a.href=href;if(match(href))a.setAttribute('aria-current','page');return a};document.body.classList.add('study-shell');const top=el('div','study-mobile');const toggle=el('button','study-toggle','☰  Asignaturas');toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','study-navigation');top.append(toggle,link('Inicio',config.home,'study-mobile-home'));const nav=el('nav','study-nav');nav.id='study-navigation';nav.setAttribute('aria-label','Asignaturas');nav.append(link('CENTRO DE ESTUDIO',config.home,'study-brand'),el('div','study-label','TU ESPACIO DE REPASO'),link('⌂  Inicio',config.home,'study-home-link'),el('div','study-label study-subject-label','ASIGNATURAS'));for(const s of config.subjects){const details=el('details','study-subject');details.open=s.links.some(l=>norm(l.href)===path)||(s.groups||[]).some(g=>g.links.some(l=>norm(l.href)===path));const summary=el('summary','study-subject-title');summary.append(el('span','study-icon',s.icon),el('span','',s.name));details.append(summary);const links=el('div','study-links');for(const l of s.links)links.append(link(l.label,l.href,'study-link'));for(const g of s.groups||[]){const folder=el('details','study-folder');folder.open=g.links.some(l=>new URL(l.href,location.origin).hash===location.hash&&location.hash&&norm(l.href)===path);folder.append(el('summary','study-folder-title',g.label));const sub=el('div','study-folder-links');for(const l of g.links)sub.append(link(l.label,l.href,'study-link'));folder.append(sub);links.append(folder)}details.append(links);nav.append(details)}nav.append(el('div','study-nav-footer','1.º de Bachillerato · Repaso a tu ritmo'));document.body.prepend(top,nav);toggle.onclick=()=>{const open=nav.classList.toggle('study-open');toggle.setAttribute('aria-expanded',String(open))};document.addEventListener('keydown',e=>{if(e.key==='Escape'){nav.classList.remove('study-open');toggle.setAttribute('aria-expanded','false')}});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('study-open');toggle.setAttribute('aria-expanded','false')}});const cards=document.getElementById('study-subjects');if(cards)for(const s of config.subjects){const card=el('article','study-course');card.append(el('span','study-card-icon',s.icon),el('h2','',s.name),el('p','',s.description));const actions=el('div','study-actions');for(const l of s.links)actions.append(link(l.label,l.href,'study-action'));card.append(actions);cards.append(card)}})();
+(() => {
+  'use strict';
 
-// Buscador compartido para todas las páginas con el menú.
-(()=>{if(!document.getElementById('study-navigation'))return;const css=document.createElement('link');css.rel='stylesheet';css.href='/estudio/buscador.css?v=1';document.head.append(css);const script=document.createElement('script');script.src='/estudio/buscador.js?v=1';document.head.append(script)})();
+  const config = window.STUDY_CONFIG;
+  const content = window.StudyContent;
+  const element = (tag, className, label) => {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (label) node.textContent = label;
+    return node;
+  };
+  const nav = element('nav', 'study-nav');
+  nav.id = 'study-navigation';
+  nav.setAttribute('aria-label', 'Centro de estudio');
+  const here = content.route(location.href);
+
+  function link(label, href, className) {
+    const node = element('a', className, label);
+    node.href = href;
+    return node;
+  }
+
+  function updateCurrent() {
+    const hash = content.fragmentId();
+    const topic = document.getElementById(hash)?.closest('.lesson, .study-note, .topic-unit');
+    const links = [...nav.querySelectorAll('a')].filter(a => content.route(a.href) === here && a.className !== 'study-brand');
+    const exact = links.find(a => a.hash && (a.hash.slice(1) === hash || a.hash.slice(1) === topic?.id));
+    const active = exact || links.find(a => !a.hash);
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    if (active) {
+      active.setAttribute('aria-current', exact ? 'location' : 'page');
+      for (let parent = active.parentElement; parent && parent !== nav; parent = parent.parentElement) {
+        if (parent.tagName === 'DETAILS') parent.open = true;
+      }
+    }
+  }
+
+  function folder(group) {
+    const node = element('details', 'study-folder');
+    const children = element('div', 'study-folder-links');
+    for (const item of group.links) children.append(link(item.label, item.href, 'study-link'));
+    node.append(element('summary', 'study-folder-title', group.label), children);
+    return node;
+  }
+
+  nav.append(link('Centro de estudio Gabriel', config.home, 'study-brand'), link('Inicio', config.home, 'study-home-link'));
+  for (const subject of config.subjects) {
+    const entry = element('details', 'study-subject');
+    const links = element('div', 'study-links');
+    links.append(
+      link('Apuntes', subject.notes, 'study-link'),
+      link('Ideas clave', subject.keys, 'study-link'),
+      link('Examen', subject.exam, 'study-link'),
+    );
+    const loadTopics = async () => {
+      if (!entry.open) return;
+      entry.removeEventListener('toggle', loadTopics);
+      try {
+        const doc = await content.notes(subject);
+        for (const group of content.outline(doc, subject)) links.append(folder(group));
+        updateCurrent();
+      } catch {
+        entry.addEventListener('toggle', loadTopics);
+      }
+    };
+    entry.addEventListener('toggle', loadTopics);
+    entry.append(element('summary', 'study-subject-title', subject.name), links);
+    nav.append(entry);
+  }
+
+  const top = element('div', 'study-mobile');
+  const toggle = element('button', 'study-toggle', '☰ Asignaturas');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.setAttribute('aria-controls', nav.id);
+  top.append(toggle, link('Inicio', config.home, 'study-mobile-home'));
+  const main = document.querySelector('main');
+  if (!main.id) main.id = 'study-main';
+  main.tabIndex = -1;
+  const skip = link('Saltar al contenido', '#' + main.id, 'study-skip');
+  skip.addEventListener('click', () => main.focus({ preventScroll: true }));
+  document.body.classList.add('study-shell');
+  document.body.prepend(skip, top, nav);
+  updateCurrent();
+  window.addEventListener('hashchange', updateCurrent);
+  document.addEventListener('study:reveal', updateCurrent);
+
+  function setOpen(open, returnFocus = false) {
+    nav.classList.toggle('study-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    if (returnFocus) toggle.focus();
+  }
+  toggle.addEventListener('click', () => setOpen(!nav.classList.contains('study-open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('study-open') && !document.querySelector('dialog[open]')) {
+      setOpen(false, true);
+    }
+  });
+  document.addEventListener('focusin', event => {
+    if (!nav.contains(event.target) && !top.contains(event.target) && !event.target.closest('dialog')) setOpen(false);
+  });
+  nav.addEventListener('click', event => {
+    const active = event.target.closest('a');
+    if (active && nav.classList.contains('study-open')) {
+      const target = content.route(active.href) === here && document.getElementById(active.hash.slice(1));
+      setOpen(false, !target);
+      if (target) content.reveal(target, { focus: true });
+    }
+  });
+})();

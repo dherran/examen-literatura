@@ -1,1 +1,33 @@
-(()=>{'use strict';const sections=[...document.querySelectorAll('.study-note')];const search=document.getElementById('notesSearch');const count=document.getElementById('notesCount');const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();search.addEventListener('input',()=>{const terms=norm(search.value).trim().split(/\s+/).filter(Boolean);let n=0;for(const s of sections){s.hidden=!terms.every(t=>norm(s.textContent).includes(t));if(!s.hidden)n++}count.textContent=`${n} de ${sections.length} apartados disponibles.`});document.querySelectorAll('.study-toc a').forEach(a=>a.addEventListener('click',()=>{if(search.value){search.value='';search.dispatchEvent(new Event('input'))}}));document.getElementById('printNotes').onclick=()=>window.print();})();
+(() => {
+  'use strict';
+  const sections = [...document.querySelectorAll('.study-note')];
+  const search = document.getElementById('notesSearch');
+  const count = document.getElementById('notesCount');
+  const normalize = text => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+  function filter() {
+    const words = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const section of sections) {
+      section.hidden = !words.every(word => normalize(section.textContent).includes(word));
+      section.toggleAttribute('data-study-filtered', section.hidden);
+      if (!section.hidden) visible++;
+    }
+    count.textContent = visible + ' de ' + sections.length + ' apartados disponibles.';
+  }
+
+  function clearFilter() {
+    if (search.value) {
+      search.value = '';
+      filter();
+    }
+  }
+
+  search.addEventListener('input', filter);
+  document.querySelectorAll('.study-toc a').forEach(link => link.addEventListener('click', clearFilter));
+  document.addEventListener('study:reveal', event => {
+    if (event.target.closest('.study-note[data-study-filtered]')) clearFilter();
+  });
+  document.getElementById('printNotes').onclick = () => window.print();
+  filter();
+})();
