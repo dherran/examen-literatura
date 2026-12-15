@@ -1,41 +1,55 @@
 <div align="center">
 
-# 🎓 Centro de estudio Gabriel
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:2456B8,55:26845D,100:C18A35&height=190&section=header&text=Centro%20de%20estudio%20Gabriel&fontSize=42&fontColor=ffffff&fontAlignY=38&desc=Apuntes%20·%20Práctica%20·%20Feedback%20·%20Refuerzo&descSize=17&descAlignY=58" alt="Centro de estudio Gabriel" width="100%" />
 
 **Un entorno digital de apoyo educativo y aprendizaje individualizado**
 
 *Proyecto educativo · 1.º de Bachillerato · En desarrollo continuo*
 
 [![Acceder a la plataforma](https://img.shields.io/badge/ABRIR_CENTRO_DE_ESTUDIO-2456B8?style=for-the-badge&logo=netlify&logoColor=white)](https://examen-literatura.netlify.app/inicio/)
+[![Aula](https://img.shields.io/badge/IR_AL_AULA-26845D?style=for-the-badge&logo=googleclassroom&logoColor=white)](https://examen-literatura.netlify.app/aula/)
 
-![Asignaturas](https://img.shields.io/badge/Asignaturas-6-2456B8)
-![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-449-26845D)
-![Etapa](https://img.shields.io/badge/Etapa-1.º_Bachillerato-526579)
-![Estado](https://img.shields.io/badge/Estado-En_evolución-C18A35)
+![Asignaturas](https://img.shields.io/badge/Asignaturas-6-2456B8?style=flat-square)
+![Banco de preguntas](https://img.shields.io/badge/Preguntas_tipo_test-449-26845D?style=flat-square)
+![Etapa](https://img.shields.io/badge/Etapa-1.º_Bachillerato-526579?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-En_evolución-C18A35?style=flat-square)
 
-Apuntes digitales · Práctica por temas · Evaluación formativa · Repaso de errores
+📚 Apuntes digitales &nbsp;·&nbsp; ✏️ Práctica por temas &nbsp;·&nbsp; 💬 Evaluación formativa &nbsp;·&nbsp; 🔁 Repaso de errores
 
 [English](README.en.md) · [Deutsch](README.de.md)
 
 </div>
 
+> **Estudiar → Practicar → Recibir feedback → Identificar dificultades → Reforzar → Volver a practicar.**
+
 ---
 
-## Índice
+## 🧭 Índice
 
-1. [Presentación y finalidad](#1-presentación-y-finalidad)
-2. [Enfoque pedagógico](#2-enfoque-pedagógico)
-3. [Organización y contenidos](#3-organización-y-contenidos)
-4. [Funcionalidades](#4-funcionalidades)
-5. [Propuesta de utilización docente](#5-propuesta-de-utilización-docente)
-6. [Arquitectura del proyecto](#6-arquitectura-del-proyecto)
-7. [Guía de mantenimiento y ampliación](#7-guía-de-mantenimiento-y-ampliación)
-8. [Publicación y comprobaciones](#8-publicación-y-comprobaciones)
-9. [Privacidad, límites y uso responsable](#9-privacidad-límites-y-uso-responsable)
-10. [Líneas de desarrollo futuro](#10-líneas-de-desarrollo-futuro)
-11. [Responsable y estado del proyecto](#11-responsable-y-estado-del-proyecto)
+1. [Presentación y finalidad](#1--presentación-y-finalidad)
+2. [Enfoque pedagógico](#2--enfoque-pedagógico)
+3. [Organización y contenidos](#3--organización-y-contenidos)
+4. [Funcionalidades](#4--funcionalidades)
+5. [Propuesta de utilización docente](#5--propuesta-de-utilización-docente)
+6. [Arquitectura del proyecto](#6--arquitectura-del-proyecto)
+7. [Guía de mantenimiento y ampliación](#7--guía-de-mantenimiento-y-ampliación)
+8. [Publicación y comprobaciones](#8--publicación-y-comprobaciones)
+9. [Privacidad, límites y uso responsable](#9--privacidad-límites-y-uso-responsable)
+10. [Líneas de desarrollo futuro](#10--líneas-de-desarrollo-futuro)
+11. [Responsable y estado del proyecto](#11--responsable-y-estado-del-proyecto)
 
-## 1. Presentación y finalidad
+<div align="center">
+
+| 📚 Literatura | 📊 Economía | 🇬🇧 Inglés |
+| :---: | :---: | :---: |
+| [Entrar](https://examen-literatura.netlify.app/) · 97 preguntas | [Entrar](https://examen-literatura.netlify.app/economia/) · 150 preguntas | [Entrar](https://examen-literatura.netlify.app/ingles/) · 18 preguntas |
+| **🏛️ Historia** | **💭 Filosofía** | **✍️ Lengua** |
+| [Entrar](https://examen-literatura.netlify.app/historia/) · 43 preguntas | [Entrar](https://examen-literatura.netlify.app/filosofia/) · 99 preguntas | [Entrar](https://examen-literatura.netlify.app/lengua/) · 42 preguntas |
+
+</div>
+
+
+## 1. 🌱 Presentación y finalidad
 
 **Centro de estudio Gabriel** es un proyecto educativo personal que reúne materiales de estudio, explicaciones, actividades de práctica y exámenes interactivos en un único espacio web.
 
@@ -47,7 +61,7 @@ Está orientado inicialmente a **1.º de Bachillerato**, pero su arquitectura pe
 
 El proyecto continúa la línea del TFG de Diego, «Capacitando a los docentes con Inteligencia Artificial: Estrategias para la enseñanza del futuro», realizado en la Universidad de Salamanca. El centro es un proyecto personal. La Universidad de Salamanca no lo avala ni lo ha evaluado oficialmente.
 
-## 2. Enfoque pedagógico
+## 2. 🎯 Enfoque pedagógico
 
 | Principio | Aplicación en el proyecto |
 | --- | --- |
@@ -65,7 +79,7 @@ El diseño parte de una secuencia sencilla:
 
 La individualización se realiza mediante la selección de contenidos y el acompañamiento del profesor; no mediante un algoritmo que diagnostique automáticamente las necesidades de cada estudiante. Es un recurso de apoyo a la evaluación, no un sustituto de la valoración docente.
 
-## 3. Organización y contenidos
+## 3. 🗂️ Organización y contenidos
 
 ### Acceso a las asignaturas
 
@@ -201,7 +215,7 @@ Incluye 15 apartados, apuntes reformulados a partir de las fotografías facilita
 
 </details>
 
-## 4. Funcionalidades
+## 4. ✨ Funcionalidades
 
 | Función | Disponibilidad actual |
 | --- | --- |
@@ -236,7 +250,7 @@ El [aula](https://examen-literatura.netlify.app/aula/) añade un motor compartid
 
 Consulta la [guía del aula](docs/aula.md), [arquitectura y mantenimiento](docs/arquitectura.md), [privacidad y recuperación](docs/privacidad.md) y [metodología de investigación](docs/investigacion.md).
 
-## 5. Propuesta de utilización docente
+## 5. 👩‍🏫 Propuesta de utilización docente
 
 ### Antes de la sesión · Identificar necesidades
 
@@ -262,7 +276,7 @@ Un estudiante comprende qué es la oferta, pero confunde los movimientos y los d
 
 Este procedimiento permite dedicar el tiempo de acompañamiento a las necesidades concretas detectadas, sin asumir que todos los alumnos necesitan el mismo itinerario.
 
-## 6. Arquitectura del proyecto
+## 6. 🏗️ Arquitectura del proyecto
 
 ### Tecnologías
 
@@ -322,7 +336,7 @@ examen-literatura/
 
 El nombre original del repositorio y las rutas de Literatura se conservan para no romper enlaces. La portada del centro está en `/inicio/`.
 
-## 7. Guía de mantenimiento y ampliación
+## 7. 🛠️ Guía de mantenimiento y ampliación
 
 La gestión de contenidos está centralizada en el responsable del proyecto. El resto de usuarios puede acceder a la web como recurso de aprendizaje; no necesita una cuenta de GitHub.
 
@@ -443,7 +457,7 @@ El identificador debe ser único y estable; `topic` debe coincidir con el tema y
 
 **Regla de mantenimiento:** conservar las rutas, identificadores y claves de almacenamiento existentes siempre que sea posible. Revisar opciones, respuestas y explicaciones y evitar duplicidades.
 
-## 8. Publicación y comprobaciones
+## 8. 🚀 Publicación y comprobaciones
 
 El proyecto ya está conectado a Netlify. Los proyectos examen-literatura y centro-estudio-gabriel han generado vistas previas desde este repositorio. La configuración de ambas integraciones puede afectar al consumo de créditos.
 
@@ -495,7 +509,7 @@ Si la web no refleja los cambios, revisar la rama vinculada, el estado del despl
 
 Agrupar cambios relacionados en un solo commit cuando sea posible, para evitar despliegues innecesarios. El dominio se mantiene mientras no se modifique el nombre o la configuración del sitio en Netlify.
 
-## 9. Privacidad, límites y uso responsable
+## 9. 🔒 Privacidad, límites y uso responsable
 
 - El repositorio y la web son públicos: no introducir nombres, calificaciones identificables, datos de contacto ni información personal del alumnado en el código o en los materiales publicados.
 - El aula y el panel docente guardan datos por navegador y dominio. La transferencia entre dispositivos se hace mediante archivos y confirmación de importación.
@@ -507,7 +521,7 @@ Agrupar cambios relacionados en un solo commit cuando sea posible, para evitar d
 
 No se atribuye al proyecto una mejora demostrada del rendimiento académico: su impacto deberá valorarse mediante observación, resultados de aprendizaje y la experiencia del alumnado y del docente.
 
-## 10. Líneas de desarrollo futuro
+## 10. 🔭 Líneas de desarrollo futuro
 
 Consulta el [roadmap por fases](docs/roadmap.md), la [auditoría técnica y funcional](docs/auditoria-fase-1.md), el [informe de la entrega integral](docs/entrega-integral.md) y el [historial de cambios](CHANGELOG.md).
 
@@ -524,7 +538,7 @@ Consulta el [roadmap por fases](docs/roadmap.md), la [auditoría técnica y func
 
 Estas líneas son propuestas, no funcionalidades ya implementadas ni compromisos de fechas.
 
-## 11. Responsable y estado del proyecto
+## 11. 👤 Responsable y estado del proyecto
 
 **Responsable y mantenimiento:** [@dherran](https://github.com/dherran).
 
@@ -546,6 +560,8 @@ El contenido, la estructura y las funcionalidades están sujetos a revisión y a
 
 *Una herramienta de apoyo para enseñar, aprender y seguir mejorando.*
 
-[Volver a la plataforma](https://examen-literatura.netlify.app/inicio/)
+[Volver a la plataforma](https://examen-literatura.netlify.app/inicio/) · [Ir al aula](https://examen-literatura.netlify.app/aula/) · [Volver arriba](#-índice)
+
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:C18A35,55:26845D,100:2456B8&height=90&section=footer" alt="" width="100%" />
 
 </div>
