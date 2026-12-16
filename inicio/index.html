@@ -1,94 +1,124 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Apuntes, ideas clave y exámenes de 1.º de Bachillerato.">
-  <title>Centro de estudio Gabriel</title>
-  <link rel="stylesheet" href="/estudio/contenido.css?v=fase1">
-  <link rel="stylesheet" href="/estudio/menu.css?v=fase1">
-  <link rel="stylesheet" href="/estudio/buscador.css?v=fase1">
-  <link rel="stylesheet" href="/estudio/inicio.css">
-  <link rel="stylesheet" href="/estudio/interfaz.css?v=integral1">
-<script defer src="/estudio/interfaz.js?v=integral1"></script>
-<script defer src="/estudio/asignaturas.js?v=fase1"></script>
-  <script defer src="/estudio/contenido.js?v=fase1"></script>
-  <script defer src="/estudio/menu.js?v=integral1"></script>
-  <script defer src="/estudio/buscador.js?v=integral1"></script>
-  <script defer src="/preguntas.js"></script>
-  <script defer src="/economia/questions.js"></script>
-  <script defer src="/estudio/inicio.js?v=integral1"></script>
-  <script type="module">
-    import { activities } from '/estudio/aula/actividades.mjs';
-    document.getElementById('aula-inventario').textContent = window.GabrielUI.t('aulaInventory') + ' · ' + activities.length;
-  </script>
-<link rel="icon" href="/estudio/icono.png" type="image/png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Nueva portada del Centro de estudio Gabriel: apuntes, práctica y repaso de 1.º de Bachillerato.">
+<title>Centro de estudio Gabriel · Nueva portada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2456b8;--green:#26845d;--amber:#c18a35;--ink:#142743;--paper:#f7f2e7;--card:#fffdf7;--muted:#4c5a6e;--line:#142743}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);
+background-image:radial-gradient(#14274314 1px,transparent 1px);background-size:22px 22px;line-height:1.55}
+body.dark{--paper:#101a2c;--card:#18263f;--ink:#f2ecdd;--muted:#c3cede;--line:#f2ecdd}
+a{color:inherit}:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:4px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem clamp(1rem,5vw,4rem);border-bottom:3px solid var(--line)}
+.brand{font-weight:800;letter-spacing:.02em}.brand span{color:var(--blue)}body.dark .brand span{color:#8fb4ff}
+.toggle{font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:.45rem 1rem;cursor:pointer;box-shadow:3px 3px 0 var(--line)}
+.toggle:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--line)}
+.hero{padding:clamp(2.5rem,7vw,5.5rem) clamp(1rem,5vw,4rem) 2rem;max-width:1180px;margin:auto}
+.kicker{display:inline-block;background:var(--amber);color:#142743;font-weight:800;padding:.25rem .8rem;border:2px solid #142743;border-radius:999px;transform:rotate(-1.5deg);box-shadow:3px 3px 0 #142743}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(2.8rem,8vw,6rem);line-height:.95;margin:.6rem 0;letter-spacing:-.02em}
+h1 em{color:var(--blue);font-style:normal;box-shadow:inset 0 -.28em 0 #c18a3566}body.dark h1 em{color:#8fb4ff}
+.lead{font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:42rem;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.7rem 1.1rem;box-shadow:4px 4px 0 var(--line)}
+.stat b{font-family:Fraunces,serif;font-size:1.6rem;display:block;line-height:1}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;text-decoration:none;font-weight:800;padding:.8rem 1.4rem;border:2px solid #142743;border-radius:999px;box-shadow:4px 4px 0 #142743;transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #142743}
+.btn.primary{background:var(--blue);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.plain{background:var(--card);color:var(--ink)}
+main{max-width:1180px;margin:auto;padding:1rem clamp(1rem,5vw,4rem) 4rem}
+h2{font-family:Fraunces,Georgia,serif;font-size:clamp(1.8rem,4vw,2.6rem);margin:2.2rem 0 .4rem}
+.sub{color:var(--muted);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem;margin-top:1.4rem}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:1.4rem;text-decoration:none;box-shadow:6px 6px 0 var(--c);transition:transform .16s,box-shadow .16s;display:block}
+.card:hover{transform:translate(-3px,-3px) rotate(-.4deg);box-shadow:10px 10px 0 var(--c)}
+.icon{width:52px;height:52px;border:2px solid #142743;border-radius:14px;background:var(--c);display:grid;place-items:center;color:#fff;box-shadow:3px 3px 0 #142743}
+.icon svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-family:Fraunces,serif;font-size:1.7rem;margin:.8rem 0 .2rem}
+.card p{color:var(--muted);margin:.2rem 0 1rem}
+.meta{display:flex;justify-content:space-between;font-weight:800}.meta .go{color:var(--c)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-top:1.2rem}
+.step{background:var(--card);border:2px dashed var(--line);border-radius:16px;padding:1rem}
+.step b{font-family:Fraunces,serif;font-size:2rem;color:var(--amber);display:block}
+footer{border-top:3px solid var(--line);padding:1.5rem clamp(1rem,5vw,4rem);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.card:hover,.btn:hover{transform:none}}
+</style>
 </head>
 <body>
-  <main class="study-content study-portal" id="inicio">
-    <header class="portal-hero">
-      <p class="portal-level" data-i18n="year">1.º de Bachillerato</p>
-      <h1 data-i18n="brand">Centro de estudio Gabriel</h1>
-      <p data-i18n="homeLead">Consulta los apuntes, repasa las ideas clave y practica con exámenes de corrección inmediata.</p>
-      <form class="portal-search" id="study-home-search" role="search" aria-label="Buscar desde la portada" data-i18n-aria="fromHome" hidden>
-        <label for="study-home-query" data-i18n="homeSearch">Buscar en todas las asignaturas</label>
-        <div>
-          <input id="study-home-query" type="search" name="query" placeholder="Ej.: metáfora" data-i18n-placeholder="homeExample" maxlength="220" required>
-          <button type="submit" data-i18n="search">Buscar</button>
-        </div>
-      </form>
-    </header>
+<header class="top">
+  <div class="brand">Centro de estudio <span>Gabriel</span></div>
+  <button class="toggle" id="theme" type="button" aria-pressed="false">🌙 Modo oscuro</button>
+</header>
 
-    <section class="portal-session" aria-labelledby="study-progress-heading">
-      <div>
-        <h2 id="study-progress-heading" data-i18n="progressTitle">Tu progreso</h2>
-        <p id="study-overview" role="status"></p>
-        <p id="aula-inventario"></p>
-        <p data-i18n="legacyProgress">Se muestran respuestas guardadas en este navegador. En Literatura se consulta la ronda actual.</p>
-      </div>
-      <a class="portal-button" id="study-resume" data-i18n="continueStudy" hidden>Continuar estudiando</a>
-    </section>
+<section class="hero">
+  <span class="kicker">1.º de Bachillerato · Nueva portada</span>
+  <h1>Estudiar, practicar<br>y <em>entender</em> de verdad.</h1>
+  <p class="lead">Apuntes claros, ideas clave y exámenes con corrección inmediata para repasar a tu ritmo, detectar dónde fallas y volver sobre ello hasta que salga.</p>
+  <div class="stats">
+    <div class="stat"><b>449</b>preguntas tipo test</div>
+    <div class="stat"><b>6</b>asignaturas</div>
+    <div class="stat"><b>100%</b>corrección inmediata</div>
+  </div>
+  <div class="actions">
+    <a class="btn primary" href="/aula/">Entrar al aula →</a>
+    <a class="btn green" href="/inicio/">Portada clásica y buscador</a>
+    <a class="btn plain" href="/apuntes.html">Apuntes de Literatura</a>
+  </div>
+</section>
 
-    <section class="portal-subjects" aria-labelledby="study-subjects-heading">
-      <h2 id="study-subjects-heading" data-i18n="subjects">Asignaturas</h2>
-      <div class="study-courses" id="study-subjects"></div>
-      <noscript>
-        <p>Activa JavaScript para consultar el buscador y el progreso.</p>
-        <ul>
-          <li><a href="/apuntes.html">Literatura Universal</a></li>
-          <li><a href="/economia/apuntes.html">Economía</a></li>
-          <li><a href="/ingles/">Inglés</a></li>
-          <li><a href="/historia/">Historia</a></li>
-          <li><a href="/filosofia/">Filosofía</a></li>
-          <li><a href="/lengua/">Lengua Castellana</a></li>
-        </ul>
-      </noscript>
-    </section>
+<main>
+  <h2>Elige asignatura</h2>
+  <p class="sub">Cada tarjeta lleva a sus apuntes y a su práctica. Sin registros: tu progreso se guarda en tu navegador.</p>
+  <div class="grid">
+    <a class="card" style="--c:#2456b8" href="/">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <h3>Literatura Universal</h3><p>Recursos, tópicos, Romanticismo y comentario de texto, con apuntes y PDF.</p>
+      <span class="meta"><span>97 preguntas</span><span class="go">Entrar →</span></span></a>
+    <a class="card" style="--c:#26845d" href="/economia/">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg></span>
+      <h3>Economía</h3><p>Empresa, mercado, costes y FPP, con fórmulas, gráficas y examen interactivo.</p>
+      <span class="meta"><span>150 preguntas</span><span class="go">Entrar →</span></span></a>
+    <a class="card" style="--c:#b83a48" href="/ingles/">
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 0 20 15.3 15.3 0 0 1 0-20z"/></svg></span>
+      <h3>Inglés</h3><p>Future forms paso a paso: will, going to, continuous y perfect, con actividades.</p>
+      <span class="meta"><span>18 preguntas</span><span class="go">Entrar →</span></span></a>
+    <a class="card" style="--c:#c18a35" href="/historia/">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-7 10 7z"/></svg></span>
+      <h3>Historia</h3><p>Liberalismo, revoluciones, nacionalismo y sociedad de clases, con cronología.</p>
+      <span class="meta"><span>43 preguntas</span><span class="go">Entrar →</span></span></a>
+    <a class="card" style="--c:#5b4a8a" href="/filosofia/">
+      <span class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.2 2.2M16.9 16.9l2.2 2.2M19.1 4.9l-2.2 2.2M7.1 16.9l-2.2 2.2"/></svg></span>
+      <h3>Filosofía</h3><p>Sentido de la filosofía, naturaleza y cultura, y la reflexión sobre el ser humano.</p>
+      <span class="meta"><span>99 preguntas</span><span class="go">Entrar →</span></span></a>
+    <a class="card" style="--c:#0f766e" href="/lengua/">
+      <span class="icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
+      <h3>Lengua Castellana</h3><p>Perífrasis verbales sin miedo: clasificación, trucos de identificación y práctica.</p>
+      <span class="meta"><span>42 preguntas</span><span class="go">Entrar →</span></span></a>
+  </div>
 
-    <div class="portal-panels">
-      <section aria-labelledby="study-review-heading">
-        <h2 id="study-review-heading" data-i18n="focus">Qué conviene repasar</h2>
-        <p id="study-review-empty">Las sugerencias aparecerán a partir de las respuestas guardadas.</p>
-        <ul id="study-refuerzo"></ul>
-      </section>
-      <section aria-labelledby="study-latest-heading">
-        <h2 id="study-latest-heading" data-i18n="latest">Últimos contenidos incorporados</h2>
-        <ul>
-          <li><a href="/filosofia/#humillaciones">Las cuatro humillaciones del ser humano</a></li>
-          <li><a href="/filosofia/#transmutacion">Nietzsche y la transmutación de los valores</a></li>
-          <li><a href="/lengua/#caracteristicas">Perífrasis verbales</a></li>
-        </ul>
-      </section>
-    </div>
+  <h2>Así se estudia aquí</h2>
+  <p class="sub">La misma secuencia de siempre, ahora con una portada que se nota.</p>
+  <div class="flow">
+    <div class="step"><b>1</b><strong>Estudiar</strong><br>Apuntes e ideas clave por temas.</div>
+    <div class="step"><b>2</b><strong>Practicar</strong><br>Test con corrección al momento.</div>
+    <div class="step"><b>3</b><strong>Entender el fallo</strong><br>Explicaciones, no solo la nota.</div>
+    <div class="step"><b>4</b><strong>Reforzar</strong><br>Repaso de errores y flashcards en el aula.</div>
+    <div class="step"><b>5</b><strong>Volver</strong><br>Tu progreso te espera en este navegador.</div>
+  </div>
+</main>
 
-    <nav class="portal-teacher study-actions" aria-label="Aula" data-i18n-aria="aula">
-      <a class="portal-button" href="/aula/" data-i18n="aula">Aula</a>
-      <a class="portal-button" href="/aula/?vista=dashboard" data-i18n="dashboard">Mi progreso</a>
-      <a class="portal-button" href="/aula/?vista=teacher" data-i18n="teacher">Panel docente</a>
-      <a class="portal-button" href="/aula/?vista=research" data-i18n="research">Investigación</a>
-      <a class="portal-button" href="/aula/?vista=resources" data-i18n="resources">Recursos</a>
-      <a class="portal-button" href="/aula/?vista=settings" data-i18n="settings">Configuración</a>
-    </nav>
-  </main>
+<footer>
+  <span>Centro de estudio Gabriel · Proyecto educativo personal</span>
+  <span><a href="/inicio/">Portada clásica</a> · <a href="/aula/">Aula</a></span>
+</footer>
+<script>
+const b=document.getElementById('theme');
+if(localStorage.getItem('gabriel-tema')==='oscuro'){document.body.classList.add('dark');b.textContent='☀️ Modo claro';b.setAttribute('aria-pressed','true')}
+b.addEventListener('click',()=>{const d=document.body.classList.toggle('dark');localStorage.setItem('gabriel-tema',d?'oscuro':'claro');b.textContent=d?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-pressed',String(d))});
+</script>
 </body>
 </html>
