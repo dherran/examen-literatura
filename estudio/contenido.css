@@ -3,3 +3,17 @@
 @media(max-width:480px){.study-content{padding-inline:14px}.study-hero,.study-note,.study-toc{padding:16px}.study-toc ol{columns:1}}
 
 .study-table:focus-visible{outline:2px solid #2456b8;outline-offset:3px}
+
+/* --- Pulido de diseño (ver DESIGN.md) --- */
+:root{--green:#26845d;--amber:#c18a35;--radius:14px;--shadow:0 1px 2px rgb(23 36 58/.05),0 8px 24px -18px rgb(23 36 58/.35)}
+::selection{background:#c9dbff}
+.study-hero,.study-course,.study-note,.study-toc{box-shadow:var(--shadow)}
+.study-course{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.study-course:hover{transform:translateY(-2px);border-color:#b9cbe8}
+.study-action{transition:background .15s ease,transform .15s ease}
+.study-action:active{transform:translateY(1px)}
+.study-content a:focus-visible,.study-search:focus-visible{outline:3px solid #91c6ff;outline-offset:2px}
+.study-note h2{margin-top:0}
+.study-note p,.study-note li{max-width:72ch}
+.study-table th{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#43536b}
+@media (prefers-reduced-motion:reduce){.study-course,.study-action{transition:none}.study-course:hover{transform:none}}

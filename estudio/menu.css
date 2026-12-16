@@ -19,3 +19,9 @@ html{scroll-padding-top:12px}
 body .study-root-home{margin:0 0 16px;padding:8px 14px;border:1px solid #7691b4;background:#e8f0fd;color:#183a64}
 body .study-root-home:hover{background:#dce9fc}
 #literature-save-status:empty{display:none}
+
+/* --- Pulido de diseño (ver DESIGN.md) --- */
+.study-nav a,.study-nav summary{transition:background .15s ease,color .15s ease}
+.study-link:hover{color:#fff!important}
+.study-icon{box-shadow:inset 0 0 0 1px #ffffff1f}
+@media (prefers-reduced-motion:reduce){.study-nav a,.study-nav summary{transition:none}}
