@@ -17,3 +17,22 @@
 .study-note p,.study-note li{max-width:72ch}
 .study-table th{font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;color:#43536b}
 @media (prefers-reduced-motion:reduce){.study-course,.study-action{transition:none}.study-course:hover{transform:none}}
+
+/* === Estilo editorial Gabriel (portada /nueva/) === */
+:root{--ink:#142743;--muted:#4c5a6e;--line:#142743;--blue:#2456b8;--green:#26845d;--amber:#c18a35;--bg:#f7f2e7;--paper:#fffdf7;--card:#fffdf7;--bluebg:#e8efff;--greenbg:#e6f2ea;--redbg:#fbe9e7}
+body{background:#f7f2e7;background-image:radial-gradient(#14274314 1px,transparent 1px);background-size:22px 22px;color:#142743}
+h1,h2{font-family:Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+h1{font-weight:900}
+.study-kicker,.eyebrow,.kicker{color:#8a5f14}
+:focus-visible{outline:3px solid #c18a35!important;outline-offset:3px}
+::selection{background:#c18a3566}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html[data-theme="dark"] body{background:#101a2c;background-image:radial-gradient(#f2ecdd14 1px,transparent 1px);color:#f2ecdd}
+
+.study-content h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02}
+.study-content h2{font-family:Fraunces,Georgia,serif}
+.study-hero{box-shadow:7px 7px 0 #c18a35}
+.study-note{box-shadow:5px 5px 0 #26845d}
+.study-toc{box-shadow:5px 5px 0 #2456b8}
+.study-lead{color:#4c5a6e}
+html[data-theme="dark"] .study-lead{color:#c3cede}

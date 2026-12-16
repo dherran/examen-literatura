@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Public+Sans:wght@400;600;800&display=swap");
 html[data-scale="112"]{font-size:112%}
 html[data-scale="125"]{font-size:125%}
 html[data-scale]:not([data-scale="100"]) body{font-size:1rem}
@@ -39,3 +40,33 @@ html[data-theme="dark"] main :is(.eyebrow,.tag){color:#c7dcf3}
 html[data-theme="dark"] main :is(.controls button:not(.primary),nav button:not(.active),.questionlist button:not(.right,.wrong)){background:#182b3c;color:#edf5ff;border-color:#62809c}
 html[data-theme="dark"] main nav button.active{background:#a7d2ff;color:#112338}
 html[data-theme="dark"] main :is(.key,.point span){color:#c7dcf3}
+
+/* === Estilo editorial Gabriel (portada /nueva/) === */
+:root{--ink:#142743;--muted:#4c5a6e;--line:#142743;--blue:#2456b8;--green:#26845d;--amber:#c18a35;--bg:#f7f2e7;--paper:#fffdf7;--card:#fffdf7;--bluebg:#e8efff;--greenbg:#e6f2ea;--redbg:#fbe9e7}
+body{background:#f7f2e7;background-image:radial-gradient(#14274314 1px,transparent 1px);background-size:22px 22px;color:#142743}
+h1,h2{font-family:Fraunces,Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+h1{font-weight:900}
+.study-kicker,.eyebrow,.kicker{color:#8a5f14}
+:focus-visible{outline:3px solid #c18a35!important;outline-offset:3px}
+::selection{background:#c18a3566}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+html[data-theme="dark"] body{background:#101a2c;background-image:radial-gradient(#f2ecdd14 1px,transparent 1px);color:#f2ecdd}
+
+.study-hero,.study-note,.study-toc,.study-course,.panel,.topic-group,.lesson,.portal-course,.stat,.tablewrap{background:#fffdf7;border:2px solid #142743;border-radius:18px;box-shadow:5px 5px 0 #142743}
+.study-course{transition:transform .16s,box-shadow .16s}
+.study-course:hover{transform:translate(-2px,-2px) rotate(-.3deg);box-shadow:8px 8px 0 #2456b8}
+.study-card-icon,.study-icon{border:2px solid #142743;box-shadow:2px 2px 0 #142743}
+.study-action,a.primary,button.primary,.aula-button{background:#2456b8;color:#fff;border:2px solid #142743;border-radius:999px;box-shadow:3px 3px 0 #142743;font-weight:800}
+.study-action.secondary{background:#fffdf7;color:#142743}
+.study-action:hover,a.primary:hover,button.primary:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #142743}
+.navlink,.mode,.topic-option,.topic-button,.option,.opt{border:2px solid #142743;border-radius:12px;background:#fffdf7}
+.navlink:hover,.mode:hover,.topic-option:hover{box-shadow:3px 3px 0 #c18a35}
+button.active,.mode.active,nav button.active{background:#c18a35;color:#142743;border-color:#142743}
+.study-table th,.aula-table th{background:#f3e8cf;color:#142743;border-bottom:2px solid #142743}
+.study-table td,.aula-table td{border-bottom:1px solid #14274333}
+.study-formula{background:#f3e8cf;border:2px solid #142743;border-left:6px solid #c18a35;border-radius:12px}
+.study-example{border:2px dashed #142743;border-radius:14px;background:#fffdf7}
+select,input:not([type=checkbox],[type=radio]),textarea{border:2px solid #142743;border-radius:10px;background:#fffdf7;color:#142743}
+html[data-theme="dark"] :is(.study-hero,.study-note,.study-toc,.study-course,.panel,.topic-group,.lesson,.portal-course,.stat,.tablewrap,.navlink,.mode,.topic-option,.option,.opt){background:#18263f;border-color:#f2ecdd;box-shadow:5px 5px 0 #000}
+html[data-theme="dark"] :is(.study-table th,.aula-table th){background:#24365a;color:#f2ecdd}
+html[data-theme="dark"] :is(select,input:not([type=checkbox],[type=radio]),textarea){background:#18263f;color:#f2ecdd;border-color:#f2ecdd}
